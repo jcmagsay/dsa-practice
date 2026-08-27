@@ -19,6 +19,30 @@ const s: DsaSolution<A, R> = {
         ],
         expected: 2.5,
       },
+      {
+        name: "unequal lengths with odd total",
+        input: [
+          [1, 2],
+          [3, 4, 5],
+        ],
+        expected: 3,
+      },
+      {
+        name: "separated value ranges",
+        input: [
+          [1, 2, 3],
+          [10, 11, 12],
+        ],
+        expected: 6.5,
+      },
+      {
+        name: "duplicates span the median",
+        input: [
+          [1, 2, 2],
+          [2, 3],
+        ],
+        expected: 2,
+      },
     ],
     edgeCases: [
       { name: "first empty", input: [[], [1]], expected: 1 },
@@ -37,6 +61,12 @@ const s: DsaSolution<A, R> = {
           [-4, -2],
         ],
         expected: -3.5,
+      },
+      { name: "second array empty", input: [[2, 3], []], expected: 2.5 },
+      {
+        name: "opposite large values",
+        input: [[-1_000_000], [1_000_000]],
+        expected: 0,
       },
     ],
   },

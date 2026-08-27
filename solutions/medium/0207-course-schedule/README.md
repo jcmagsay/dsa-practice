@@ -39,6 +39,27 @@ Return true if you can finish all courses. Otherwise, return false.
 
 **Why this is correct:** Treat each pair `[course, prerequisite]` as a directed edge. A topological traversal of `[[1,0],[0,1]]` stops before removing every course because a directed cycle remains, so completion is `false`.
 
+**dependency chain**
+
+- Input arguments: `[4,[[1,0],[2,1],[3,2]]]`
+- Expected: `true`
+
+**Why this is correct:** Treat each pair `[course, prerequisite]` as a directed edge. A topological traversal of `[[1,0],[2,1],[3,2]]` can remove all `4` courses, so completion is `true`.
+
+**three-course cycle**
+
+- Input arguments: `[3,[[1,0],[2,1],[0,2]]]`
+- Expected: `false`
+
+**Why this is correct:** Treat each pair `[course, prerequisite]` as a directed edge. A topological traversal of `[[1,0],[2,1],[0,2]]` stops before removing every course because a directed cycle remains, so completion is `false`.
+
+**multiple acyclic components**
+
+- Input arguments: `[5,[[1,0],[3,2],[4,2]]]`
+- Expected: `true`
+
+**Why this is correct:** Treat each pair `[course, prerequisite]` as a directed edge. A topological traversal of `[[1,0],[3,2],[4,2]]` can remove all `5` courses, so completion is `true`.
+
 ### Edge and outlier cases
 
 **no prerequisites**
@@ -62,6 +83,20 @@ Return true if you can finish all courses. Otherwise, return false.
 
 **Why this is correct:** Treat each pair `[course, prerequisite]` as a directed edge. A topological traversal of `[[1,0],[2,0],[3,1],[3,2]]` can remove all `4` courses, so completion is `true`.
 
+**self dependency**
+
+- Input arguments: `[1,[[0,0]]]`
+- Expected: `false`
+
+**Why this is correct:** Treat each pair `[course, prerequisite]` as a directed edge. A topological traversal of `[[0,0]]` stops before removing every course because a directed cycle remains, so completion is `false`.
+
+**single course**
+
+- Input arguments: `[1,[]]`
+- Expected: `true`
+
+**Why this is correct:** Treat each pair `[course, prerequisite]` as a directed edge. A topological traversal of `[]` can remove all `1` courses, so completion is `true`.
+
 ## Practice
 
 Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
@@ -69,4 +104,5 @@ Implement the single `solve` function in the adjacent TypeScript file. Run the o
 ```bash
 bun brutecheck 207
 bun fullcheck 207
+bun perfcheck 207
 ```

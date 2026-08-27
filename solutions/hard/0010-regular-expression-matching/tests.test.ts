@@ -12,6 +12,17 @@ const s: DsaSolution<A, R> = {
     obvious: [
       { name: "literal mismatch", input: ["aa", "a"], expected: false },
       { name: "star repeats", input: ["aa", "a*"], expected: true },
+      { name: "literal match", input: ["abc", "abc"], expected: true },
+      {
+        name: "dot matches one character",
+        input: ["abc", "a.c"],
+        expected: true,
+      },
+      {
+        name: "star skips preceding element",
+        input: ["b", "a*b"],
+        expected: true,
+      },
     ],
     edgeCases: [
       { name: "dot star", input: ["ab", ".*"], expected: true },
@@ -22,6 +33,11 @@ const s: DsaSolution<A, R> = {
         expected: false,
       },
       { name: "star matches zero", input: ["", "a*"], expected: true },
+      {
+        name: "multiple stars choose different counts",
+        input: ["aaa", "ab*a*c*a"],
+        expected: true,
+      },
     ],
   },
 };

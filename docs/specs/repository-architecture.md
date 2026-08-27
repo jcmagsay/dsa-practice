@@ -18,7 +18,8 @@ runner must not eagerly execute every exercise.
 │   └── {easy,medium,hard}/<id>-<slug>/
 │       ├── README.md
 │       ├── solution.ts
-│       └── tests.test.ts
+│       ├── tests.test.ts
+│       └── performance.test.ts  # optional reviewed performance contract
 ├── no-tests/
 │   └── {easy,medium,hard}/<id>-<slug>/
 │       ├── README.md
@@ -58,6 +59,9 @@ with generated output so a future refresh does not undo the design.
   one `tests.test.ts`.
 - Every `solution.ts` exports `solve` and its argument/result types.
 - Every `tests.test.ts` registers one matching problem ID.
+- A `performance.test.ts`, when present, declares a matching problem ID,
+  expected complexity, constraint-scale input generation, correctness
+  validation, and a hard timeout. Performance coverage is tracked separately.
 - Catalog paths point to `solution.ts`; runtime derives `tests.test.ts` from it.
 - Difficulty directories match catalog metadata.
 - Directories under `solutions/` have `reviewedTests: true`; directories under

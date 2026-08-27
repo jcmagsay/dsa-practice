@@ -21,6 +21,29 @@ const s: DsaSolution<A, R> = {
         input: [["eat", "tea", "tan", "ate", "nat", "bat"]],
         expected: [["bat"], ["nat", "tan"], ["ate", "eat", "tea"]],
       },
+      {
+        name: "groups two pairs",
+        input: [["listen", "silent", "rat", "tar"]],
+        expected: [
+          ["listen", "silent"],
+          ["rat", "tar"],
+        ],
+      },
+      {
+        name: "keeps unrelated words separate",
+        input: [["abc", "de", "f"]],
+        expected: [["abc"], ["de"], ["f"]],
+      },
+      {
+        name: "groups by character multiplicity",
+        input: [["aab", "aba", "baa", "abb"]],
+        expected: [["aab", "aba", "baa"], ["abb"]],
+      },
+      {
+        name: "groups several word lengths",
+        input: [["no", "on", "stone", "tones", "x"]],
+        expected: [["no", "on"], ["stone", "tones"], ["x"]],
+      },
     ],
     edgeCases: [
       { name: "empty word", input: [[""]], expected: [[""]] },
@@ -29,6 +52,16 @@ const s: DsaSolution<A, R> = {
         name: "keeps duplicates",
         input: [["ab", "ba", "ab"]],
         expected: [["ab", "ab", "ba"]],
+      },
+      {
+        name: "keeps duplicate empty words",
+        input: [["", ""]],
+        expected: [["", ""]],
+      },
+      {
+        name: "does not group equal-length non-anagrams",
+        input: [["abc", "def", "ghi"]],
+        expected: [["abc"], ["def"], ["ghi"]],
       },
     ],
   },

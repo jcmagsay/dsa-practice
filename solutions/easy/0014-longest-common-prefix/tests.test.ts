@@ -20,6 +20,21 @@ const s: DsaSolution<A, R> = {
         input: [["dog", "racecar", "car"]],
         expected: "",
       },
+      {
+        name: "shortest word is the prefix",
+        input: [["car", "carbon", "cart"]],
+        expected: "car",
+      },
+      {
+        name: "all words are identical",
+        input: [["same", "same", "same"]],
+        expected: "same",
+      },
+      {
+        name: "one-character common prefix",
+        input: [["apple", "anchor", "axis"]],
+        expected: "a",
+      },
     ],
     edgeCases: [
       { name: "one string", input: [["alone"]], expected: "alone" },
@@ -28,6 +43,16 @@ const s: DsaSolution<A, R> = {
         name: "prefix is whole shortest",
         input: [["interview", "inter", "internet"]],
         expected: "inter",
+      },
+      {
+        name: "one-character shortest member",
+        input: [["a", "ab", "ac"]],
+        expected: "a",
+      },
+      {
+        name: "mismatch follows several shared characters",
+        input: [["prefix", "preform", "prevent"]],
+        expected: "pre",
       },
     ],
   },

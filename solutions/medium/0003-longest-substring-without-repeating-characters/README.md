@@ -32,6 +32,27 @@ Given a string `s`, find the length of the longest substring without repeating c
 
 **Why this is correct:** A longest witness is `b`: it has `1` characters and `new Set(witness).size = 1`, so none repeat. Exhaustively extending all start positions finds no unique substring longer than `1`.
 
+**repeat after a new run begins**
+
+- Input arguments: `["pwwkew"]`
+- Expected: `3`
+
+**Why this is correct:** A longest witness is `wke`: it has `3` characters and `new Set(witness).size = 3`, so none repeat. Exhaustively extending all start positions finds no unique substring longer than `3`.
+
+**overlapping repeat**
+
+- Input arguments: `["dvdf"]`
+- Expected: `3`
+
+**Why this is correct:** A longest witness is `vdf`: it has `3` characters and `new Set(witness).size = 3`, so none repeat. Exhaustively extending all start positions finds no unique substring longer than `3`.
+
+**long unique suffix**
+
+- Input arguments: `["anviaj"]`
+- Expected: `5`
+
+**Why this is correct:** A longest witness is `nviaj`: it has `5` characters and `new Set(witness).size = 5`, so none repeat. Exhaustively extending all start positions finds no unique substring longer than `5`.
+
 ### Edge and outlier cases
 
 **empty**
@@ -55,6 +76,20 @@ Given a string `s`, find the length of the longest substring without repeating c
 
 **Why this is correct:** A longest witness is `a b`: it has `3` characters and `new Set(witness).size = 3`, so none repeat. Exhaustively extending all start positions finds no unique substring longer than `3`.
 
+**single character**
+
+- Input arguments: `["x"]`
+- Expected: `1`
+
+**Why this is correct:** A longest witness is `x`: it has `1` characters and `new Set(witness).size = 1`, so none repeat. Exhaustively extending all start positions finds no unique substring longer than `1`.
+
+**delayed left-boundary movement**
+
+- Input arguments: `["tmmzuxt"]`
+- Expected: `5`
+
+**Why this is correct:** A longest witness is `mzuxt`: it has `5` characters and `new Set(witness).size = 5`, so none repeat. Exhaustively extending all start positions finds no unique substring longer than `5`.
+
 ## Practice
 
 Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
@@ -62,4 +97,5 @@ Implement the single `solve` function in the adjacent TypeScript file. Run the o
 ```bash
 bun brutecheck 3
 bun fullcheck 3
+bun perfcheck 3
 ```

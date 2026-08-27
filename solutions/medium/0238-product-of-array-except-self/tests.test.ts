@@ -15,6 +15,22 @@ const s: DsaSolution<A, R> = {
         input: [[1, 2, 3, 4]],
         expected: [24, 12, 8, 6],
       },
+      {
+        name: "mixed signs without zero",
+        input: [[-1, 1, -3, 3]],
+        expected: [-9, 9, -3, 3],
+      },
+      {
+        name: "three positive factors",
+        input: [[2, 3, 5]],
+        expected: [15, 10, 6],
+      },
+      { name: "all ones", input: [[1, 1, 1]], expected: [1, 1, 1] },
+      {
+        name: "three negative factors",
+        input: [[-2, -3, -4]],
+        expected: [12, 8, 6],
+      },
     ],
     edgeCases: [
       {
@@ -24,6 +40,16 @@ const s: DsaSolution<A, R> = {
       },
       { name: "two zeroes", input: [[0, 2, 0, 4]], expected: [0, 0, 0, 0] },
       { name: "two entries", input: [[2, 3]], expected: [3, 2] },
+      {
+        name: "zero at first index",
+        input: [[0, 1, 2, 3]],
+        expected: [6, 0, 0, 0],
+      },
+      {
+        name: "ones preserve alternating signs",
+        input: [[-1, 1, 1, -1]],
+        expected: [-1, 1, 1, -1],
+      },
     ],
   },
 };

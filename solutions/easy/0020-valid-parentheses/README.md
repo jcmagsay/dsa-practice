@@ -11,7 +11,6 @@ Given a string s containing just the characters '(', ')', '{', '}',
 '[' and ']', determine if the input string is valid.
 
 An input string is valid if:
-
 - Open brackets must be closed by the same type of brackets.
 - Open brackets must be closed in the correct order.
 
@@ -38,6 +37,27 @@ An input string is valid if:
 
 **Why this is correct:** Scanning `([)]` with a stack, each closing bracket must remove its matching most-recent opener. The scan encounters a mismatch or leaves an opener unmatched, so the result is `false`.
 
+**adjacent pairs**
+
+- Input arguments: `["()[]{}"]`
+- Expected: `true`
+
+**Why this is correct:** Scanning `()[]{}` with a stack, each closing bracket must remove its matching most-recent opener. The scan finishes with no mismatch and an empty stack, so the result is `true`.
+
+**mixed nested pair**
+
+- Input arguments: `["{[]}"]`
+- Expected: `true`
+
+**Why this is correct:** Scanning `{[]}` with a stack, each closing bracket must remove its matching most-recent opener. The scan finishes with no mismatch and an empty stack, so the result is `true`.
+
+**repeated nesting**
+
+- Input arguments: `["((()))"]`
+- Expected: `true`
+
+**Why this is correct:** Scanning `((()))` with a stack, each closing bracket must remove its matching most-recent opener. The scan finishes with no mismatch and an empty stack, so the result is `true`.
+
 ### Edge and outlier cases
 
 **empty**
@@ -61,6 +81,20 @@ An input string is valid if:
 
 **Why this is correct:** Scanning `((` with a stack, each closing bracket must remove its matching most-recent opener. The scan encounters a mismatch or leaves an opener unmatched, so the result is `false`.
 
+**odd-length partial nesting**
+
+- Input arguments: `["(()"]`
+- Expected: `false`
+
+**Why this is correct:** Scanning `(()` with a stack, each closing bracket must remove its matching most-recent opener. The scan encounters a mismatch or leaves an opener unmatched, so the result is `false`.
+
+**correct symbols close in wrong order**
+
+- Input arguments: `["{[}]"]`
+- Expected: `false`
+
+**Why this is correct:** Scanning `{[}]` with a stack, each closing bracket must remove its matching most-recent opener. The scan encounters a mismatch or leaves an opener unmatched, so the result is `false`.
+
 ## Practice
 
 Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
@@ -68,4 +102,5 @@ Implement the single `solve` function in the adjacent TypeScript file. Run the o
 ```bash
 bun brutecheck 20
 bun fullcheck 20
+bun perfcheck 20
 ```

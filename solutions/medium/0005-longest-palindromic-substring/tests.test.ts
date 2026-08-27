@@ -12,11 +12,32 @@ const s: DsaSolution<A, R> = {
     obvious: [
       { name: "even palindrome", input: ["cbbd"], expected: "bb" },
       { name: "whole string", input: ["racecar"], expected: "racecar" },
+      {
+        name: "odd palindrome inside a word",
+        input: ["banana"],
+        expected: "anana",
+      },
+      {
+        name: "palindrome at the beginning",
+        input: ["abcbaq"],
+        expected: "abcba",
+      },
+      {
+        name: "even whole-string palindrome",
+        input: ["abccba"],
+        expected: "abccba",
+      },
     ],
     edgeCases: [
       { name: "single character", input: ["a"], expected: "a" },
       { name: "palindrome at end", input: ["xyzzy"], expected: "yzzy" },
       { name: "repeated characters", input: ["aaaa"], expected: "aaaa" },
+      { name: "two equal characters", input: ["aa"], expected: "aa" },
+      {
+        name: "long palindrome followed by noise",
+        input: ["levelxyz"],
+        expected: "level",
+      },
     ],
   },
 };

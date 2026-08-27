@@ -1,0 +1,4 @@
+interface:
+  display_name: "DSA Performance"
+  short_description: "Create and run complexity-aware DSA performance checks"
+  default_prompt: "Add or audit a hard-timeout performance contract for a DSA problem."

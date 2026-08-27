@@ -26,6 +26,58 @@ const s: DsaSolution<A, R> = {
           [15, 18],
         ],
       },
+      {
+        name: "leaves disjoint intervals unchanged",
+        input: [
+          [
+            [1, 2],
+            [4, 5],
+            [7, 8],
+          ],
+        ],
+        expected: [
+          [1, 2],
+          [4, 5],
+          [7, 8],
+        ],
+      },
+      {
+        name: "merges a transitive overlap chain",
+        input: [
+          [
+            [1, 3],
+            [2, 5],
+            [4, 8],
+          ],
+        ],
+        expected: [[1, 8]],
+      },
+      {
+        name: "merges intervals with the same start",
+        input: [
+          [
+            [2, 4],
+            [2, 8],
+            [2, 3],
+          ],
+        ],
+        expected: [[2, 8]],
+      },
+      {
+        name: "produces multiple merged groups",
+        input: [
+          [
+            [1, 5],
+            [2, 3],
+            [7, 9],
+            [8, 12],
+          ],
+        ],
+        expected: [
+          [1, 5],
+          [7, 12],
+        ],
+      },
     ],
     edgeCases: [
       {
@@ -61,6 +113,17 @@ const s: DsaSolution<A, R> = {
           [1, 4],
           [8, 10],
         ],
+      },
+      { name: "single interval", input: [[[3, 7]]], expected: [[3, 7]] },
+      {
+        name: "zero-length interval touches another",
+        input: [
+          [
+            [1, 1],
+            [1, 2],
+          ],
+        ],
+        expected: [[1, 2]],
       },
     ],
   },

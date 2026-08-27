@@ -10,7 +10,6 @@
 Given an integer `x`, return `true` if `x` is palindrome integer.
 
 An integer is a palindrome when it reads the same backward as forward.
-
 - For example, `121` is palindrome while `123` is not.
 
 ## Input constraints
@@ -35,6 +34,27 @@ An integer is a palindrome when it reads the same backward as forward.
 
 **Why this is correct:** The decimal text is `-121`; reversed it is `121-`. These are not equal, so the palindrome predicate is `false`.
 
+**odd-length palindrome**
+
+- Input arguments: `[12321]`
+- Expected: `true`
+
+**Why this is correct:** The decimal text is `12321`; reversed it is `12321`. These are equal, so the palindrome predicate is `true`.
+
+**ordinary non-palindrome**
+
+- Input arguments: `[123]`
+- Expected: `false`
+
+**Why this is correct:** The decimal text is `123`; reversed it is `321`. These are not equal, so the palindrome predicate is `false`.
+
+**two equal digits**
+
+- Input arguments: `[11]`
+- Expected: `true`
+
+**Why this is correct:** The decimal text is `11`; reversed it is `11`. These are equal, so the palindrome predicate is `true`.
+
 ### Edge and outlier cases
 
 **trailing zero**
@@ -58,6 +78,20 @@ An integer is a palindrome when it reads the same backward as forward.
 
 **Why this is correct:** The decimal text is `1221`; reversed it is `1221`. These are equal, so the palindrome predicate is `true`.
 
+**single digit**
+
+- Input arguments: `[7]`
+- Expected: `true`
+
+**Why this is correct:** The decimal text is `7`; reversed it is `7`. These are equal, so the palindrome predicate is `true`.
+
+**large non-palindrome**
+
+- Input arguments: `[2147483647]`
+- Expected: `false`
+
+**Why this is correct:** The decimal text is `2147483647`; reversed it is `7463847412`. These are not equal, so the palindrome predicate is `false`.
+
 ## Practice
 
 Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
@@ -65,4 +99,5 @@ Implement the single `solve` function in the adjacent TypeScript file. Run the o
 ```bash
 bun brutecheck 9
 bun fullcheck 9
+bun perfcheck 9
 ```

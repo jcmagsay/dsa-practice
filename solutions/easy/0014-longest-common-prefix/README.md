@@ -33,7 +33,28 @@ If there is no common prefix, return an empty string `""`.
 - Input arguments: `[["dog","racecar","car"]]`
 - Expected: `""`
 
-**Why this is correct:** Every string in `["dog","racecar","car"]` begins with `. Extending by one more character fails for at least one string (or reaches the shortest string), so ` is the longest common prefix.
+**Why this is correct:** Every string in `["dog","racecar","car"]` begins with ``. Extending by one more character fails for at least one string (or reaches the shortest string), so `` is the longest common prefix.
+
+**shortest word is the prefix**
+
+- Input arguments: `[["car","carbon","cart"]]`
+- Expected: `"car"`
+
+**Why this is correct:** Every string in `["car","carbon","cart"]` begins with `car`. Extending by one more character fails for at least one string (or reaches the shortest string), so `car` is the longest common prefix.
+
+**all words are identical**
+
+- Input arguments: `[["same","same","same"]]`
+- Expected: `"same"`
+
+**Why this is correct:** Every string in `["same","same","same"]` begins with `same`. Extending by one more character fails for at least one string (or reaches the shortest string), so `same` is the longest common prefix.
+
+**one-character common prefix**
+
+- Input arguments: `[["apple","anchor","axis"]]`
+- Expected: `"a"`
+
+**Why this is correct:** Every string in `["apple","anchor","axis"]` begins with `a`. Extending by one more character fails for at least one string (or reaches the shortest string), so `a` is the longest common prefix.
 
 ### Edge and outlier cases
 
@@ -49,7 +70,7 @@ If there is no common prefix, return an empty string `""`.
 - Input arguments: `[["abc",""]]`
 - Expected: `""`
 
-**Why this is correct:** Every string in `["abc",""]` begins with `. Extending by one more character fails for at least one string (or reaches the shortest string), so ` is the longest common prefix.
+**Why this is correct:** Every string in `["abc",""]` begins with ``. Extending by one more character fails for at least one string (or reaches the shortest string), so `` is the longest common prefix.
 
 **prefix is whole shortest**
 
@@ -58,6 +79,20 @@ If there is no common prefix, return an empty string `""`.
 
 **Why this is correct:** Every string in `["interview","inter","internet"]` begins with `inter`. Extending by one more character fails for at least one string (or reaches the shortest string), so `inter` is the longest common prefix.
 
+**one-character shortest member**
+
+- Input arguments: `[["a","ab","ac"]]`
+- Expected: `"a"`
+
+**Why this is correct:** Every string in `["a","ab","ac"]` begins with `a`. Extending by one more character fails for at least one string (or reaches the shortest string), so `a` is the longest common prefix.
+
+**mismatch follows several shared characters**
+
+- Input arguments: `[["prefix","preform","prevent"]]`
+- Expected: `"pre"`
+
+**Why this is correct:** Every string in `["prefix","preform","prevent"]` begins with `pre`. Extending by one more character fails for at least one string (or reaches the shortest string), so `pre` is the longest common prefix.
+
 ## Practice
 
 Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
@@ -65,4 +100,5 @@ Implement the single `solve` function in the adjacent TypeScript file. Run the o
 ```bash
 bun brutecheck 14
 bun fullcheck 14
+bun perfcheck 14
 ```

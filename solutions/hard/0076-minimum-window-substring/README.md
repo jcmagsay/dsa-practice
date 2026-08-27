@@ -29,6 +29,34 @@ The testcases will be generated such that the answer is unique.
 
 **Why this is correct:** The window `BANC` contains every character of `ABC` with at least the required multiplicity. Checking every shorter substring of `ADOBECODEBANC` finds none satisfying those counts, so this is a minimum window.
 
+**minimum window occurs at end**
+
+- Input arguments: `["abdecfab","abc"]`
+- Expected: `"cfab"`
+
+**Why this is correct:** The window `cfab` contains every character of `abc` with at least the required multiplicity. Checking every shorter substring of `abdecfab` finds none satisfying those counts, so this is a minimum window.
+
+**exact target permutation**
+
+- Input arguments: `["xyyzyzyx","xyz"]`
+- Expected: `"zyx"`
+
+**Why this is correct:** The window `zyx` contains every character of `xyz` with at least the required multiplicity. Checking every shorter substring of `xyyzyzyx` finds none satisfying those counts, so this is a minimum window.
+
+**three-character interior window**
+
+- Input arguments: `["cabefgecdaecf","cae"]`
+- Expected: `"aec"`
+
+**Why this is correct:** The window `aec` contains every character of `cae` with at least the required multiplicity. Checking every shorter substring of `cabefgecdaecf` finds none satisfying those counts, so this is a minimum window.
+
+**two-character suffix**
+
+- Input arguments: `["bba","ab"]`
+- Expected: `"ba"`
+
+**Why this is correct:** The window `ba` contains every character of `ab` with at least the required multiplicity. Checking every shorter substring of `bba` finds none satisfying those counts, so this is a minimum window.
+
 ### Edge and outlier cases
 
 **exact match**
@@ -59,6 +87,13 @@ The testcases will be generated such that the answer is unique.
 
 **Why this is correct:** The window `A` contains every character of `A` with at least the required multiplicity. Checking every shorter substring of `aA` finds none satisfying those counts, so this is a minimum window.
 
+**all target characters identical**
+
+- Input arguments: `["aaaaa","aaa"]`
+- Expected: `"aaa"`
+
+**Why this is correct:** The window `aaa` contains every character of `aaa` with at least the required multiplicity. Checking every shorter substring of `aaaaa` finds none satisfying those counts, so this is a minimum window.
+
 ## Practice
 
 Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
@@ -66,4 +101,5 @@ Implement the single `solve` function in the adjacent TypeScript file. Run the o
 ```bash
 bun brutecheck 76
 bun fullcheck 76
+bun perfcheck 76
 ```

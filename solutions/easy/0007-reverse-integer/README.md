@@ -34,6 +34,27 @@ range [-2^31, 2^31 - 1], then return 0.
 
 **Why this is correct:** Reversing the decimal digits of `-123` gives `-321`, which is inside signed 32-bit range, so the answer is `-321`.
 
+**four positive digits**
+
+- Input arguments: `[9876]`
+- Expected: `6789`
+
+**Why this is correct:** Reversing the decimal digits of `9876` gives `6789`, which is inside signed 32-bit range, so the answer is `6789`.
+
+**negative with an interior zero**
+
+- Input arguments: `[-908]`
+- Expected: `-809`
+
+**Why this is correct:** Reversing the decimal digits of `-908` gives `-809`, which is inside signed 32-bit range, so the answer is `-809`.
+
+**large result still in range**
+
+- Input arguments: `[1463847412]`
+- Expected: `2147483641`
+
+**Why this is correct:** Reversing the decimal digits of `1463847412` gives `2147483641`, which is inside signed 32-bit range, so the answer is `2147483641`.
+
 ### Edge and outlier cases
 
 **drops leading zeroes**
@@ -57,6 +78,20 @@ range [-2^31, 2^31 - 1], then return 0.
 
 **Why this is correct:** Reversing the digits gives `9646324351`, which lies outside `[-2^31, 2^31 - 1]`; the required overflow result is therefore `0`.
 
+**negative 32-bit overflow**
+
+- Input arguments: `[-1563847412]`
+- Expected: `0`
+
+**Why this is correct:** Reversing the digits gives `-2147483651`, which lies outside `[-2^31, 2^31 - 1]`; the required overflow result is therefore `0`.
+
+**minimum 32-bit integer reverses out of range**
+
+- Input arguments: `[-2147483648]`
+- Expected: `0`
+
+**Why this is correct:** Reversing the digits gives `-8463847412`, which lies outside `[-2^31, 2^31 - 1]`; the required overflow result is therefore `0`.
+
 ## Practice
 
 Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
@@ -64,4 +99,5 @@ Implement the single `solve` function in the adjacent TypeScript file. Run the o
 ```bash
 bun brutecheck 7
 bun fullcheck 7
+bun perfcheck 7
 ```

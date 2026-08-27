@@ -32,6 +32,27 @@ Given a string `s`, return the longest palindromic substring in `s`.
 
 **Why this is correct:** The substring `racecar` reads the same forward and backward because `reverse(racecar) = racecar`. Checking every longer substring of `racecar` finds none that is also a palindrome.
 
+**odd palindrome inside a word**
+
+- Input arguments: `["banana"]`
+- Expected: `"anana"`
+
+**Why this is correct:** The substring `anana` reads the same forward and backward because `reverse(anana) = anana`. Checking every longer substring of `banana` finds none that is also a palindrome.
+
+**palindrome at the beginning**
+
+- Input arguments: `["abcbaq"]`
+- Expected: `"abcba"`
+
+**Why this is correct:** The substring `abcba` reads the same forward and backward because `reverse(abcba) = abcba`. Checking every longer substring of `abcbaq` finds none that is also a palindrome.
+
+**even whole-string palindrome**
+
+- Input arguments: `["abccba"]`
+- Expected: `"abccba"`
+
+**Why this is correct:** The substring `abccba` reads the same forward and backward because `reverse(abccba) = abccba`. Checking every longer substring of `abccba` finds none that is also a palindrome.
+
 ### Edge and outlier cases
 
 **single character**
@@ -55,6 +76,20 @@ Given a string `s`, return the longest palindromic substring in `s`.
 
 **Why this is correct:** The substring `aaaa` reads the same forward and backward because `reverse(aaaa) = aaaa`. Checking every longer substring of `aaaa` finds none that is also a palindrome.
 
+**two equal characters**
+
+- Input arguments: `["aa"]`
+- Expected: `"aa"`
+
+**Why this is correct:** The substring `aa` reads the same forward and backward because `reverse(aa) = aa`. Checking every longer substring of `aa` finds none that is also a palindrome.
+
+**long palindrome followed by noise**
+
+- Input arguments: `["levelxyz"]`
+- Expected: `"level"`
+
+**Why this is correct:** The substring `level` reads the same forward and backward because `reverse(level) = level`. Checking every longer substring of `levelxyz` finds none that is also a palindrome.
+
 ## Practice
 
 Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
@@ -62,4 +97,5 @@ Implement the single `solve` function in the adjacent TypeScript file. Run the o
 ```bash
 bun brutecheck 5
 bun fullcheck 5
+bun perfcheck 5
 ```

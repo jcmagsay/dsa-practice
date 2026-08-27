@@ -32,6 +32,34 @@ cannot achieve any profit, return 0.
 
 **Why this is correct:** Buying on index `1` at `1` and selling on index `4` at `6` gives `6 - 1 = 5`, the largest forward difference.
 
+**steadily rising prices**
+
+- Input arguments: `[[1,2,3,4,5]]`
+- Expected: `4`
+
+**Why this is correct:** Buying on index `0` at `1` and selling on index `4` at `5` gives `5 - 1 = 4`, the largest forward difference.
+
+**two-day profit**
+
+- Input arguments: `[[2,9]]`
+- Expected: `7`
+
+**Why this is correct:** Buying on index `0` at `2` and selling on index `1` at `9` gives `9 - 2 = 7`, the largest forward difference.
+
+**best valley precedes later peak**
+
+- Input arguments: `[[3,2,6,5,0,3]]`
+- Expected: `4`
+
+**Why this is correct:** Buying on index `1` at `2` and selling on index `2` at `6` gives `6 - 2 = 4`, the largest forward difference.
+
+**small repeated opportunity**
+
+- Input arguments: `[[2,1,2,0,1]]`
+- Expected: `1`
+
+**Why this is correct:** Buying on index `1` at `1` and selling on index `2` at `2` gives `2 - 1 = 1`, the largest forward difference.
+
 ### Edge and outlier cases
 
 **falling prices**
@@ -55,6 +83,20 @@ cannot achieve any profit, return 0.
 
 **Why this is correct:** Buying on index `2` at `1` and selling on index `3` at `8` gives `8 - 1 = 7`, the largest forward difference.
 
+**equal prices**
+
+- Input arguments: `[[5,5,5,5]]`
+- Expected: `0`
+
+**Why this is correct:** Every later sale price is no greater than its earlier buy price, so `max(sell - buy, 0) = 0`.
+
+**minimum then maximum allowed price**
+
+- Input arguments: `[[0,10000]]`
+- Expected: `10000`
+
+**Why this is correct:** Buying on index `0` at `0` and selling on index `1` at `10000` gives `10000 - 0 = 10000`, the largest forward difference.
+
 ## Practice
 
 Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
@@ -62,4 +104,5 @@ Implement the single `solve` function in the adjacent TypeScript file. Run the o
 ```bash
 bun brutecheck 121
 bun fullcheck 121
+bun perfcheck 121
 ```

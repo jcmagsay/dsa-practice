@@ -30,6 +30,34 @@ Notice that you may not slant the container.
 
 **Why this is correct:** The best walls are at indices `1` and `8`. Their width is `8 - 1 = 7` and limiting height is `min(8, 7) = 7`, so area `= width * height = 49`.
 
+**three lines**
+
+- Input arguments: `[[1,2,1]]`
+- Expected: `2`
+
+**Why this is correct:** The best walls are at indices `0` and `2`. Their width is `2 - 0 = 2` and limiting height is `min(1, 1) = 1`, so area `= width * height = 2`.
+
+**equal heights**
+
+- Input arguments: `[[2,2,2,2]]`
+- Expected: `6`
+
+**Why this is correct:** The best walls are at indices `0` and `3`. Their width is `3 - 0 = 3` and limiting height is `min(2, 2) = 2`, so area `= width * height = 6`.
+
+**matching outer walls**
+
+- Input arguments: `[[5,1,5]]`
+- Expected: `10`
+
+**Why this is correct:** The best walls are at indices `0` and `2`. Their width is `2 - 0 = 2` and limiting height is `min(5, 5) = 5`, so area `= width * height = 10`.
+
+**wide tall pair beats closer walls**
+
+- Input arguments: `[[3,9,3,4,7,2,12,6]]`
+- Expected: `45`
+
+**Why this is correct:** The best walls are at indices `1` and `6`. Their width is `6 - 1 = 5` and limiting height is `min(9, 12) = 9`, so area `= width * height = 45`.
+
 ### Edge and outlier cases
 
 **two lines**
@@ -53,6 +81,20 @@ Notice that you may not slant the container.
 
 **Why this is correct:** The best walls are at indices `1` and `3`. Their width is `3 - 1 = 2` and limiting height is `min(2, 3) = 2`, so area `= width * height = 4`.
 
+**all zero heights**
+
+- Input arguments: `[[0,0,0]]`
+- Expected: `0`
+
+**Why this is correct:** The best walls are at indices `0` and `1`. Their width is `1 - 0 = 1` and limiting height is `min(0, 0) = 0`, so area `= width * height = 0`.
+
+**maximum heights separated by zero**
+
+- Input arguments: `[[10000,0,10000]]`
+- Expected: `20000`
+
+**Why this is correct:** The best walls are at indices `0` and `2`. Their width is `2 - 0 = 2` and limiting height is `min(10000, 10000) = 10000`, so area `= width * height = 20000`.
+
 ## Practice
 
 Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
@@ -60,4 +102,5 @@ Implement the single `solve` function in the adjacent TypeScript file. Run the o
 ```bash
 bun brutecheck 11
 bun fullcheck 11
+bun perfcheck 11
 ```

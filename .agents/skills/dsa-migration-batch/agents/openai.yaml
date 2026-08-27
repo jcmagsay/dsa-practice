@@ -1,0 +1,4 @@
+interface:
+  display_name: "DSA Migration Batch"
+  short_description: "Plan and track bounded no-tests promotion batches"
+  default_prompt: "Plan or continue a bounded migration batch from no-tests into reviewed DSA problems."

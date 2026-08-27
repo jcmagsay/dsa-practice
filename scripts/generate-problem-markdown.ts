@@ -2,11 +2,13 @@ import { basename, dirname, join } from "node:path";
 import DsaSolutions, { type DsaSolution } from "../DsaSolution.ts";
 import { catalog } from "../solutions/catalog.ts";
 
-const sourceRoot = Bun.argv[2];
-if (!sourceRoot)
-  throw new Error(
-    "Usage: bun run markdown:problems /path/to/leetcode-javascript",
-  );
+const arguments_ = Bun.argv.slice(2);
+const problemFlag = arguments_.indexOf("--problem");
+const problemQuery =
+  problemFlag >= 0 ? arguments_[problemFlag + 1]?.toLowerCase() : undefined;
+const sourceRoot = arguments_.find(
+  (argument, index) => !argument.startsWith("--") && index !== problemFlag + 1,
+);
 
 const constraints: Record<number, string[]> = {
   1: [
@@ -286,15 +288,27 @@ const formatCases = (problemId: number, solution: DsaSolution | undefined) => {
   return `${section("Obvious cases", solution.tests.obvious)}\n\n${section("Edge and outlier cases", solution.tests.edgeCases)}`;
 };
 
-for (const item of catalog) {
-  const upstreamPath = join(
-    sourceRoot,
-    "solutions",
-    `${basename(dirname(item.file))}.js`,
-  );
-  const source = await Bun.file(upstreamPath).text();
+const selectedCatalog = problemQuery
+  ? catalog.filter(
+      (item) =>
+        String(item.id) === problemQuery ||
+        item.slug === problemQuery ||
+        item.title.toLowerCase() === problemQuery,
+    )
+  : catalog;
+if (problemQuery && !selectedCatalog.length)
+  throw new Error(`Unknown problem: ${problemQuery}`);
+
+for (const item of selectedCatalog) {
+  const sourcePath = sourceRoot
+    ? join(sourceRoot, "solutions", `${basename(dirname(item.file))}.js`)
+    : item.file;
+  const source = await Bun.file(sourcePath).text();
   const comment = source.match(/^\/\*\*[\s\S]*?\*\//)?.[0] ?? "";
   const limits = constraints[item.id];
+  const hasPerformance = await Bun.file(
+    item.file.replace(/solution\.ts$/, "performance.test.ts"),
+  ).exists();
   const markdown =
     `# ${item.id}. ${item.title}\n\n` +
     `- Difficulty: **${item.difficulty[0]!.toUpperCase()}${item.difficulty.slice(1)}**\n` +
@@ -305,7 +319,7 @@ for (const item of catalog) {
     `## Input constraints\n\n${limits ? limits.map((value) => `- ${value}`).join("\n") : "- ⚠️ Constraints have not been independently verified yet. Check the linked problem before relying on input bounds."}\n\n` +
     `## Examples\n\n${formatCases(item.id, DsaSolutions.find(String(item.id)))}\n\n` +
     `## Practice\n\nImplement the single \`solve\` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:\n\n` +
-    `\`\`\`bash\nbun brutecheck ${item.id}\nbun fullcheck ${item.id}\n\`\`\`\n`;
+    `\`\`\`bash\nbun brutecheck ${item.id}\nbun fullcheck ${item.id}${hasPerformance ? `\nbun perfcheck ${item.id}` : ""}\n\`\`\`\n`;
   await Bun.write(join(dirname(item.file), "README.md"), markdown);
 }
-console.log(`Generated ${catalog.length} Markdown problem guides.`);
+console.log(`Generated ${selectedCatalog.length} Markdown problem guide(s).`);

@@ -38,6 +38,27 @@ You may assume nums1 and nums2 cannot be both empty.
 
 **Why this is correct:** The merged order is `[1,2,3,4]`. The two middle values are `2` and `3`, so the median is `(2 + 3) / 2 = 2.5`.
 
+**unequal lengths with odd total**
+
+- Input arguments: `[[1,2],[3,4,5]]`
+- Expected: `3`
+
+**Why this is correct:** The merged order is `[1,2,3,4,5]`. Its middle position is `floor(5/2) = 2`, containing `3`.
+
+**separated value ranges**
+
+- Input arguments: `[[1,2,3],[10,11,12]]`
+- Expected: `6.5`
+
+**Why this is correct:** The merged order is `[1,2,3,10,11,12]`. The two middle values are `3` and `10`, so the median is `(3 + 10) / 2 = 6.5`.
+
+**duplicates span the median**
+
+- Input arguments: `[[1,2,2],[2,3]]`
+- Expected: `2`
+
+**Why this is correct:** The merged order is `[1,2,2,2,3]`. Its middle position is `floor(5/2) = 2`, containing `2`.
+
 ### Edge and outlier cases
 
 **first empty**
@@ -61,6 +82,20 @@ You may assume nums1 and nums2 cannot be both empty.
 
 **Why this is correct:** The merged order is `[-5,-4,-3,-2]`. The two middle values are `-4` and `-3`, so the median is `(-4 + -3) / 2 = -3.5`.
 
+**second array empty**
+
+- Input arguments: `[[2,3],[]]`
+- Expected: `2.5`
+
+**Why this is correct:** The merged order is `[2,3]`. The two middle values are `2` and `3`, so the median is `(2 + 3) / 2 = 2.5`.
+
+**opposite large values**
+
+- Input arguments: `[[-1000000],[1000000]]`
+- Expected: `0`
+
+**Why this is correct:** The merged order is `[-1000000,1000000]`. The two middle values are `-1000000` and `1000000`, so the median is `(-1000000 + 1000000) / 2 = 0`.
+
 ## Practice
 
 Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
@@ -68,4 +103,5 @@ Implement the single `solve` function in the adjacent TypeScript file. Run the o
 ```bash
 bun brutecheck 4
 bun fullcheck 4
+bun perfcheck 4
 ```

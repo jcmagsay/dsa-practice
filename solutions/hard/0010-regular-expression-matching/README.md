@@ -39,6 +39,27 @@ The matching should cover the entire input string (not partial).
 
 **Why this is correct:** Let `M(i,j)` mean the first `i` characters of `aa` match the first `j` characters of `a*`. Using `.` as any one character and `x*` as zero or more `x` characters, the recurrence evaluates `M(2,2) = true`; matching is against the entire string, not a substring.
 
+**literal match**
+
+- Input arguments: `["abc","abc"]`
+- Expected: `true`
+
+**Why this is correct:** Let `M(i,j)` mean the first `i` characters of `abc` match the first `j` characters of `abc`. Using `.` as any one character and `x*` as zero or more `x` characters, the recurrence evaluates `M(3,3) = true`; matching is against the entire string, not a substring.
+
+**dot matches one character**
+
+- Input arguments: `["abc","a.c"]`
+- Expected: `true`
+
+**Why this is correct:** Let `M(i,j)` mean the first `i` characters of `abc` match the first `j` characters of `a.c`. Using `.` as any one character and `x*` as zero or more `x` characters, the recurrence evaluates `M(3,3) = true`; matching is against the entire string, not a substring.
+
+**star skips preceding element**
+
+- Input arguments: `["b","a*b"]`
+- Expected: `true`
+
+**Why this is correct:** Let `M(i,j)` mean the first `i` characters of `b` match the first `j` characters of `a*b`. Using `.` as any one character and `x*` as zero or more `x` characters, the recurrence evaluates `M(1,3) = true`; matching is against the entire string, not a substring.
+
 ### Edge and outlier cases
 
 **dot star**
@@ -69,6 +90,13 @@ The matching should cover the entire input string (not partial).
 
 **Why this is correct:** Let `M(i,j)` mean the first `i` characters of `` match the first `j` characters of `a*`. Using `.` as any one character and `x*` as zero or more `x` characters, the recurrence evaluates `M(0,2) = true`; matching is against the entire string, not a substring.
 
+**multiple stars choose different counts**
+
+- Input arguments: `["aaa","ab*a*c*a"]`
+- Expected: `true`
+
+**Why this is correct:** Let `M(i,j)` mean the first `i` characters of `aaa` match the first `j` characters of `ab*a*c*a`. Using `.` as any one character and `x*` as zero or more `x` characters, the recurrence evaluates `M(3,8) = true`; matching is against the entire string, not a substring.
+
 ## Practice
 
 Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
@@ -76,4 +104,5 @@ Implement the single `solve` function in the adjacent TypeScript file. Run the o
 ```bash
 bun brutecheck 10
 bun fullcheck 10
+bun perfcheck 10
 ```

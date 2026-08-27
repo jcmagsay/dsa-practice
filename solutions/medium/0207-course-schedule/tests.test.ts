@@ -22,6 +22,42 @@ const s: DsaSolution<A, R> = {
         ],
         expected: false,
       },
+      {
+        name: "dependency chain",
+        input: [
+          4,
+          [
+            [1, 0],
+            [2, 1],
+            [3, 2],
+          ],
+        ],
+        expected: true,
+      },
+      {
+        name: "three-course cycle",
+        input: [
+          3,
+          [
+            [1, 0],
+            [2, 1],
+            [0, 2],
+          ],
+        ],
+        expected: false,
+      },
+      {
+        name: "multiple acyclic components",
+        input: [
+          5,
+          [
+            [1, 0],
+            [3, 2],
+            [4, 2],
+          ],
+        ],
+        expected: true,
+      },
     ],
     edgeCases: [
       { name: "no prerequisites", input: [3, []], expected: true },
@@ -50,6 +86,8 @@ const s: DsaSolution<A, R> = {
         ],
         expected: true,
       },
+      { name: "self dependency", input: [1, [[0, 0]]], expected: false },
+      { name: "single course", input: [1, []], expected: true },
     ],
   },
 };

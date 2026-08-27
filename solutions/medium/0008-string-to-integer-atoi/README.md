@@ -51,6 +51,27 @@ The algorithm for myAtoi(string s) is as follows:
 
 **Why this is correct:** After discarding leading whitespace, parsing the optional sign and consecutive leading digits from `   -42` yields `-42` after applying the signed 32-bit clamp `[-2147483648, 2147483647]`. Parsing stops at the first non-digit.
 
+**explicit positive sign**
+
+- Input arguments: `["+17"]`
+- Expected: `17`
+
+**Why this is correct:** After discarding leading whitespace, parsing the optional sign and consecutive leading digits from `+17` yields `17` after applying the signed 32-bit clamp `[-2147483648, 2147483647]`. Parsing stops at the first non-digit.
+
+**leading zeroes**
+
+- Input arguments: `["00000123"]`
+- Expected: `123`
+
+**Why this is correct:** After discarding leading whitespace, parsing the optional sign and consecutive leading digits from `00000123` yields `123` after applying the signed 32-bit clamp `[-2147483648, 2147483647]`. Parsing stops at the first non-digit.
+
+**stops before decimal fraction**
+
+- Input arguments: `["3.14159"]`
+- Expected: `3`
+
+**Why this is correct:** After discarding leading whitespace, parsing the optional sign and consecutive leading digits from `3.14159` yields `3` after applying the signed 32-bit clamp `[-2147483648, 2147483647]`. Parsing stops at the first non-digit.
+
 ### Edge and outlier cases
 
 **stops at text**
@@ -81,6 +102,13 @@ The algorithm for myAtoi(string s) is as follows:
 
 **Why this is correct:** After discarding leading whitespace, parsing the optional sign and consecutive leading digits from `+` yields `0` after applying the signed 32-bit clamp `[-2147483648, 2147483647]`. Parsing stops at the first non-digit.
 
+**clamps overflow**
+
+- Input arguments: `["21474836460"]`
+- Expected: `2147483647`
+
+**Why this is correct:** After discarding leading whitespace, parsing the optional sign and consecutive leading digits from `21474836460` yields `2147483647` after applying the signed 32-bit clamp `[-2147483648, 2147483647]`. Parsing stops at the first non-digit.
+
 ## Practice
 
 Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
@@ -88,4 +116,5 @@ Implement the single `solve` function in the adjacent TypeScript file. Run the o
 ```bash
 bun brutecheck 8
 bun fullcheck 8
+bun perfcheck 8
 ```

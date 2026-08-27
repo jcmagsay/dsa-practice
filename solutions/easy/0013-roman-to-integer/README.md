@@ -10,14 +10,14 @@
 Roman numerals are represented by seven different symbols: `I`, `V`, `X`,
 `L`, `C`, `D` and `M`.
 
-Symbol Value
-I 1
-V 5
-X 10
-L 50
-C 100
-D 500
-M 1000
+Symbol       Value
+I            1
+V            5
+X            10
+L            50
+C            100
+D            500
+M            1000
 
 For example, `2` is written as `II` in Roman numeral, just two one's
 added together. `12` is written as `XII`, which is simply `X + II`.
@@ -58,6 +58,27 @@ Given a roman numeral, convert it to an integer.
 
 **Why this is correct:** Reading a symbol as negative only when a larger symbol follows gives terms `1000 + -100 + 1000 + -10 + 100 + -1 + 5`. Their sum is `1994 = 1994`.
 
+**mixed additive symbols**
+
+- Input arguments: `["LVIII"]`
+- Expected: `58`
+
+**Why this is correct:** Reading a symbol as negative only when a larger symbol follows gives terms `50 + 5 + 1 + 1 + 1`. Their sum is `58 = 58`.
+
+**ones-place subtraction**
+
+- Input arguments: `["IX"]`
+- Expected: `9`
+
+**Why this is correct:** Reading a symbol as negative only when a larger symbol follows gives terms `-1 + 10`. Their sum is `9 = 9`.
+
+**descending symbols**
+
+- Input arguments: `["DCXXI"]`
+- Expected: `621`
+
+**Why this is correct:** Reading a symbol as negative only when a larger symbol follows gives terms `500 + 100 + 10 + 10 + 1`. Their sum is `621 = 621`.
+
 ### Edge and outlier cases
 
 **single symbol**
@@ -81,6 +102,20 @@ Given a roman numeral, convert it to an integer.
 
 **Why this is correct:** Reading a symbol as negative only when a larger symbol follows gives terms `1000 + 1000 + 1000 + -100 + 1000 + -10 + 100 + -1 + 10`. Their sum is `3999 = 3999`.
 
+**smallest subtractive pair**
+
+- Input arguments: `["IV"]`
+- Expected: `4`
+
+**Why this is correct:** Reading a symbol as negative only when a larger symbol follows gives terms `-1 + 5`. Their sum is `4 = 4`.
+
+**hundreds-place subtractive pair**
+
+- Input arguments: `["CD"]`
+- Expected: `400`
+
+**Why this is correct:** Reading a symbol as negative only when a larger symbol follows gives terms `-100 + 500`. Their sum is `400 = 400`.
+
 ## Practice
 
 Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
@@ -88,4 +123,5 @@ Implement the single `solve` function in the adjacent TypeScript file. Run the o
 ```bash
 bun brutecheck 13
 bun fullcheck 13
+bun perfcheck 13
 ```

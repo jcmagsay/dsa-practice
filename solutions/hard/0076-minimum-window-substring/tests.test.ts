@@ -15,6 +15,22 @@ const s: DsaSolution<A, R> = {
         input: ["ADOBECODEBANC", "ABC"],
         expected: "BANC",
       },
+      {
+        name: "minimum window occurs at end",
+        input: ["abdecfab", "abc"],
+        expected: "cfab",
+      },
+      {
+        name: "exact target permutation",
+        input: ["xyyzyzyx", "xyz"],
+        expected: "zyx",
+      },
+      {
+        name: "three-character interior window",
+        input: ["cabefgecdaecf", "cae"],
+        expected: "aec",
+      },
+      { name: "two-character suffix", input: ["bba", "ab"], expected: "ba" },
     ],
     edgeCases: [
       { name: "exact match", input: ["a", "a"], expected: "a" },
@@ -25,6 +41,11 @@ const s: DsaSolution<A, R> = {
         expected: "aab",
       },
       { name: "case sensitive", input: ["aA", "A"], expected: "A" },
+      {
+        name: "all target characters identical",
+        input: ["aaaaa", "aaa"],
+        expected: "aaa",
+      },
     ],
   },
 };

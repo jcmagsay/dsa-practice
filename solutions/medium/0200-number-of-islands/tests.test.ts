@@ -21,6 +21,43 @@ const s: DsaSolution<A, R> = {
         ],
         expected: 2,
       },
+      {
+        name: "all land is one island",
+        input: [
+          [
+            ["1", "1"],
+            ["1", "1"],
+          ],
+        ],
+        expected: 1,
+      },
+      {
+        name: "alternating land in one row",
+        input: [[["1", "0", "1", "0", "1"]]],
+        expected: 3,
+      },
+      {
+        name: "bent path remains connected",
+        input: [
+          [
+            ["1", "0", "0"],
+            ["1", "1", "0"],
+            ["0", "1", "1"],
+          ],
+        ],
+        expected: 1,
+      },
+      {
+        name: "counts separated clusters",
+        input: [
+          [
+            ["1", "1", "0", "0"],
+            ["0", "0", "1", "0"],
+            ["1", "0", "1", "1"],
+          ],
+        ],
+        expected: 3,
+      },
     ],
     edgeCases: [
       {
@@ -44,6 +81,18 @@ const s: DsaSolution<A, R> = {
         expected: 2,
       },
       { name: "one cell", input: [[["1"]]], expected: 1 },
+      { name: "single water cell", input: [[["0"]]], expected: 0 },
+      {
+        name: "checkerboard uses no diagonal connections",
+        input: [
+          [
+            ["1", "0", "1"],
+            ["0", "1", "0"],
+            ["1", "0", "1"],
+          ],
+        ],
+        expected: 5,
+      },
     ],
   },
 };

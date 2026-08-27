@@ -27,6 +27,34 @@ that cover all the intervals in the input.
 
 **Why this is correct:** After sorting by start, merge the next interval whenever `next.start <= current.end`; otherwise begin a new interval. Applying that rule to `[[1,3],[2,6],[8,10],[15,18]]` produces `[[1,6],[8,10],[15,18]]`.
 
+**leaves disjoint intervals unchanged**
+
+- Input arguments: `[[[1,2],[4,5],[7,8]]]`
+- Expected: `[[1,2],[4,5],[7,8]]`
+
+**Why this is correct:** After sorting by start, merge the next interval whenever `next.start <= current.end`; otherwise begin a new interval. Applying that rule to `[[1,2],[4,5],[7,8]]` produces `[[1,2],[4,5],[7,8]]`.
+
+**merges a transitive overlap chain**
+
+- Input arguments: `[[[1,3],[2,5],[4,8]]]`
+- Expected: `[[1,8]]`
+
+**Why this is correct:** After sorting by start, merge the next interval whenever `next.start <= current.end`; otherwise begin a new interval. Applying that rule to `[[1,3],[2,5],[4,8]]` produces `[[1,8]]`.
+
+**merges intervals with the same start**
+
+- Input arguments: `[[[2,4],[2,8],[2,3]]]`
+- Expected: `[[2,8]]`
+
+**Why this is correct:** After sorting by start, merge the next interval whenever `next.start <= current.end`; otherwise begin a new interval. Applying that rule to `[[2,4],[2,8],[2,3]]` produces `[[2,8]]`.
+
+**produces multiple merged groups**
+
+- Input arguments: `[[[1,5],[2,3],[7,9],[8,12]]]`
+- Expected: `[[1,5],[7,12]]`
+
+**Why this is correct:** After sorting by start, merge the next interval whenever `next.start <= current.end`; otherwise begin a new interval. Applying that rule to `[[1,5],[2,3],[7,9],[8,12]]` produces `[[1,5],[7,12]]`.
+
 ### Edge and outlier cases
 
 **touching endpoints**
@@ -50,6 +78,20 @@ that cover all the intervals in the input.
 
 **Why this is correct:** After sorting by start, merge the next interval whenever `next.start <= current.end`; otherwise begin a new interval. Applying that rule to `[[8,10],[1,4],[2,3]]` produces `[[1,4],[8,10]]`.
 
+**single interval**
+
+- Input arguments: `[[[3,7]]]`
+- Expected: `[[3,7]]`
+
+**Why this is correct:** After sorting by start, merge the next interval whenever `next.start <= current.end`; otherwise begin a new interval. Applying that rule to `[[3,7]]` produces `[[3,7]]`.
+
+**zero-length interval touches another**
+
+- Input arguments: `[[[1,1],[1,2]]]`
+- Expected: `[[1,2]]`
+
+**Why this is correct:** After sorting by start, merge the next interval whenever `next.start <= current.end`; otherwise begin a new interval. Applying that rule to `[[1,1],[1,2]]` produces `[[1,2]]`.
+
 ## Practice
 
 Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
@@ -57,4 +99,5 @@ Implement the single `solve` function in the adjacent TypeScript file. Run the o
 ```bash
 bun brutecheck 56
 bun fullcheck 56
+bun perfcheck 56
 ```

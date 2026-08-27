@@ -52,3 +52,27 @@ bun fullcheck <id-or-slug>
 - `brutecheck` selects `obvious`; its name describes first-pass checking, not a
   second implementation.
 - `fullcheck` selects both `obvious` and `edgeCases`.
+
+## Coverage reporting
+
+`bun run audit:test-depth` computes compliance directly from registered test
+suites. `bun run audit:test-depth --write` also regenerates the tracked
+`docs/test-depth-report.md` inventory with file links. Regenerate it whenever
+reviewed suites change; never update its completion statuses by hand.
+
+## Performance contracts
+
+Performance checks are optional, problem-specific third-layer tests stored in
+`performance.test.ts`. Run one with `bun perfcheck <id-or-slug>` and inspect
+coverage with `bun run perf:list`. Regenerate the tracked file inventory with
+`bun run perf:list --write` after contracts change.
+
+Each case must validate correctness as well as elapsed time, use a deterministic
+constraint-valid adversarial input, document expected Big O, and run in an
+isolated process with a hard timeout. Calibrate deadlines generously on the
+target development environment. A single wall-clock result is a regression
+signal, not mathematical proof of asymptotic complexity; use multiple input
+scales when distinguishing nearby complexity classes requires growth evidence.
+When the input-size ratio is known, report the empirical exponent derived from
+the runtime ratio and label it as an estimate. Prefer this to tuning a narrow
+absolute deadline around one candidate implementation.

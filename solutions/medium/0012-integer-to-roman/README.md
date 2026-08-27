@@ -10,14 +10,14 @@
 Roman numerals are represented by seven different symbols: `I`, `V`, `X`,
 `L`, `C`, `D` and `M`.
 
-Symbol Value
-I 1
-V 5
-X 10
-L 50
-C 100
-D 500
-M 1000
+Symbol       Value
+I            1
+V            5
+X            10
+L            50
+C            100
+D            500
+M            1000
 
 For example, `2` is written as `II` in Roman numeral, just two one's
 added together. `12` is written as `XII`, which is simply `X + II`.
@@ -57,6 +57,27 @@ Given an integer, convert it to a roman numeral.
 
 **Why this is correct:** Applying subtractive Roman notation produces `MCMXCIV`. Its signed terms are `1000 + -100 + 1000 + -10 + 100 + -1 + 5`, and their sum is `1994 = 1994`.
 
+**small additive number**
+
+- Input arguments: `[3]`
+- Expected: `"III"`
+
+**Why this is correct:** Applying subtractive Roman notation produces `III`. Its signed terms are `1 + 1 + 1`, and their sum is `3 = 3`.
+
+**ones-place subtraction**
+
+- Input arguments: `[9]`
+- Expected: `"IX"`
+
+**Why this is correct:** Applying subtractive Roman notation produces `IX`. Its signed terms are `-1 + 10`, and their sum is `9 = 9`.
+
+**current year style composition**
+
+- Input arguments: `[2024]`
+- Expected: `"MMXXIV"`
+
+**Why this is correct:** Applying subtractive Roman notation produces `MMXXIV`. Its signed terms are `1000 + 1000 + 10 + 10 + -1 + 5`, and their sum is `2024 = 2024`.
+
 ### Edge and outlier cases
 
 **minimum**
@@ -80,6 +101,20 @@ Given an integer, convert it to a roman numeral.
 
 **Why this is correct:** Applying subtractive Roman notation produces `MMMCMXCIX`. Its signed terms are `1000 + 1000 + 1000 + -100 + 1000 + -10 + 100 + -1 + 10`, and their sum is `3999 = 3999`.
 
+**smallest subtractive form**
+
+- Input arguments: `[4]`
+- Expected: `"IV"`
+
+**Why this is correct:** Applying subtractive Roman notation produces `IV`. Its signed terms are `-1 + 5`, and their sum is `4 = 4`.
+
+**tens-place subtractive form**
+
+- Input arguments: `[40]`
+- Expected: `"XL"`
+
+**Why this is correct:** Applying subtractive Roman notation produces `XL`. Its signed terms are `-10 + 50`, and their sum is `40 = 40`.
+
 ## Practice
 
 Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
@@ -87,4 +122,5 @@ Implement the single `solve` function in the adjacent TypeScript file. Run the o
 ```bash
 bun brutecheck 12
 bun fullcheck 12
+bun perfcheck 12
 ```

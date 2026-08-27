@@ -12,6 +12,13 @@ const s: DsaSolution<A, R> = {
     obvious: [
       { name: "plain integer", input: ["42"], expected: 42 },
       { name: "leading whitespace and sign", input: ["   -42"], expected: -42 },
+      { name: "explicit positive sign", input: ["+17"], expected: 17 },
+      { name: "leading zeroes", input: ["00000123"], expected: 123 },
+      {
+        name: "stops before decimal fraction",
+        input: ["3.14159"],
+        expected: 3,
+      },
     ],
     edgeCases: [
       { name: "stops at text", input: ["4193 with words"], expected: 4193 },
@@ -22,6 +29,11 @@ const s: DsaSolution<A, R> = {
         expected: -2147483648,
       },
       { name: "only sign", input: ["+"], expected: 0 },
+      {
+        name: "clamps overflow",
+        input: ["21474836460"],
+        expected: 2147483647,
+      },
     ],
   },
 };

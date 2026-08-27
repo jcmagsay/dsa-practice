@@ -63,18 +63,49 @@ The problem can also be selected by numeric ID:
 ```bash
 bun brutecheck 1
 bun fullcheck 1
+bun perfcheck 1
 ```
 
 An unimplemented solution is shown as pending (`○`). A wrong answer or unexpected
 exception is shown as a failure (`✗`) and exits non-zero.
+
+When a reviewed problem has an advanced performance contract, `bun perfcheck`
+runs its constraint-scale case in an isolated process with a hard deadline. The
+case must also validate correctness:
+
+```bash
+bun perfcheck two-sum
+bun run perf:list
+bun run perf:list --write
+```
+
+The write variant refreshes the tracked
+[performance coverage report](./docs/performance-report.md).
 
 Useful repository-wide checks:
 
 ```bash
 bun run typecheck
 bun run check:practice
+bun run audit:test-depth
+bun run audit:test-depth --write
 bun run verify:reviewed /path/to/leetcode-javascript
 ```
+
+The depth audit reports compliance overall and by difficulty. Its `--write`
+variant refreshes the tracked [file-level coverage report](./docs/test-depth-report.md)
+with links to every reviewed solution and test file.
+
+To work through `no-tests/` in bounded daily batches, create or resume the active
+[migration batch](./docs/migration-batch.md):
+
+```bash
+bun run migration:batch
+bun run migration:batch --new --count 3
+```
+
+The command refuses to replace an unfinished batch and caps a batch at 10
+problems. The default is 3.
 
 A pending implementation is reported with `○` and does not fail the command. A
 wrong answer or unexpected exception reports `✗` and exits non-zero.
@@ -93,7 +124,8 @@ The main `solutions/` tree contains only exercises whose tests have been reviewe
 Use `bun run list:practice` to see this set. The `no-tests/` tree contains every
 remaining scaffold, including interview-track problems still awaiting review.
 
-The first 24 problems in the review program have hand-reviewed types and tests. The
+The first 24 problems in the review program have hand-reviewed types and at least
+5 obvious plus 5 edge/outlier cases each. The
 other 2,762 files retain the upstream problem prompt but intentionally use
 `unknown[]` arguments and empty test suites until reviewed. This avoids pretending
 that mechanically generated edge cases are trustworthy. They are independently

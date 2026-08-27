@@ -51,3 +51,19 @@ readable `solve` function per problem.
 For generators or bulk transformations, update templates and generated artifacts,
 then verify architecture invariants. Report reviewed and pending coverage
 separately.
+
+## Track and report test-depth coverage
+
+Treat executable test counts as the source of truth; do not maintain a separate
+handwritten list of completed problems.
+
+1. Run `bun run audit:test-depth` to report every reviewed problem, its obvious
+   and edge-case counts, overall coverage, and coverage by difficulty.
+2. Run `bun run audit:test-depth --write` after changing test suites or promoting
+   a problem. This regenerates `docs/test-depth-report.md` with links to every
+   affected `solution.ts` and `tests.test.ts` file.
+3. A problem is compliant only when both suites contain at least 5 meaningful,
+   independently verified cases. A directory location or `reviewedTests` flag
+   alone does not imply the depth treatment was applied.
+4. In the final response, report the compliant/total count, the difficulty
+   breakdown, and every remaining noncompliant problem ID.
