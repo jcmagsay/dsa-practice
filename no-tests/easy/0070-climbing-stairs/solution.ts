@@ -1,0 +1,24 @@
+/**
+ * 70. Climbing Stairs
+ * https://leetcode.com/problems/climbing-stairs/
+ * Difficulty: Easy
+ *
+ * You are climbing a staircase. It takes n steps to reach the top.
+ *
+ * Each time you can either climb 1 or 2 steps. In how many distinct
+ * ways can you climb to the top?
+ */
+
+import { NotImplementedError } from "../../../DsaSolution.ts";
+
+// ---------- Types ----------
+export type Args = [n: unknown];
+export type Result = unknown;
+
+// ========== START: YOUR SOLUTION ==========
+// Replace this function body. Do not edit below the END marker.
+export const solve = (n: unknown): unknown => {
+  throw new NotImplementedError();
+};
+
+// ========== END: YOUR SOLUTION ==========

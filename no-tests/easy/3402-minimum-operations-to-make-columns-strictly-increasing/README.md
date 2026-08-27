@@ -1,0 +1,31 @@
+# 3402. Minimum Operations to Make Columns Strictly Increasing
+
+- Difficulty: **Easy**
+- [Open on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-columns-strictly-increasing/)
+- [Open the TypeScript solution](./solution.ts)
+- [Open the test cases](./tests.test.ts)
+
+## Problem
+
+You are given a m x n matrix grid consisting of non-negative integers.
+
+In one operation, you can increment the value of any grid[i][j] by 1.
+
+Return the minimum number of operations needed to make all columns of grid strictly increasing.
+
+## Input constraints
+
+- ⚠️ Constraints have not been independently verified yet. Check the linked problem before relying on input bounds.
+
+## Examples
+
+No reviewed examples are available yet.
+
+## Practice
+
+Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+
+```bash
+bun brutecheck 3402
+bun fullcheck 3402
+```

@@ -1,0 +1,26 @@
+/**
+ * 291. Word Pattern II
+ * https://leetcode.com/problems/word-pattern-ii/
+ * Difficulty: Medium
+ *
+ * Given a pattern and a string s, return true if s matches the pattern.
+ *
+ * A string s matches a pattern if there is some bijective mapping of single characters to
+ * non-empty strings such that if each character in pattern is replaced by the string it
+ * maps to, then the resulting string is s. A bijective mapping means that no two characters
+ * map to the same string, and no character maps to two different strings.
+ */
+
+import { NotImplementedError } from "../../../DsaSolution.ts";
+
+// ---------- Types ----------
+export type Args = [pattern: unknown, s: unknown];
+export type Result = unknown;
+
+// ========== START: YOUR SOLUTION ==========
+// Replace this function body. Do not edit below the END marker.
+export const solve = (pattern: unknown, s: unknown): unknown => {
+  throw new NotImplementedError();
+};
+
+// ========== END: YOUR SOLUTION ==========

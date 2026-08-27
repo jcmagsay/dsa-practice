@@ -1,0 +1,27 @@
+/**
+ * 2422. Merge Operations to Turn Array Into a Palindrome
+ * https://leetcode.com/problems/merge-operations-to-turn-array-into-a-palindrome/
+ * Difficulty: Medium
+ *
+ * You are given an array nums consisting of positive integers.
+ *
+ * You can perform the following operation on the array any number of times:
+ * - Choose any two adjacent elements and replace them with their sum.
+ *   - For example, if nums = [1,2,3,1], you can apply one operation to make it [1,5,1].
+ *
+ * Return the minimum number of operations needed to turn the array into a palindrome.
+ */
+
+import { NotImplementedError } from "../../../DsaSolution.ts";
+
+// ---------- Types ----------
+export type Args = [nums: unknown];
+export type Result = unknown;
+
+// ========== START: YOUR SOLUTION ==========
+// Replace this function body. Do not edit below the END marker.
+export const solve = (nums: unknown): unknown => {
+  throw new NotImplementedError();
+};
+
+// ========== END: YOUR SOLUTION ==========

@@ -1,0 +1,35 @@
+# 292. Nim Game
+
+- Difficulty: **Easy**
+- [Open on LeetCode](https://leetcode.com/problems/nim-game/)
+- [Open the TypeScript solution](./solution.ts)
+- [Open the test cases](./tests.test.ts)
+
+## Problem
+
+You are playing the following Nim Game with your friend:
+
+- Initially, there is a heap of stones on the table.
+- You and your friend will alternate taking turns, and you go first.
+- On each turn, the person whose turn it is will remove 1 to 3 stones from the heap.
+- The one who removes the last stone is the winner.
+
+Given n, the number of stones in the heap, return true if you can win the game assuming
+both you and your friend play optimally, otherwise return false.
+
+## Input constraints
+
+- ⚠️ Constraints have not been independently verified yet. Check the linked problem before relying on input bounds.
+
+## Examples
+
+No reviewed examples are available yet.
+
+## Practice
+
+Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+
+```bash
+bun brutecheck 292
+bun fullcheck 292
+```

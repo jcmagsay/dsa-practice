@@ -1,0 +1,39 @@
+# 1865. Finding Pairs With a Certain Sum
+
+- Difficulty: **Medium**
+- [Open on LeetCode](https://leetcode.com/problems/finding-pairs-with-a-certain-sum/)
+- [Open the TypeScript solution](./solution.ts)
+- [Open the test cases](./tests.test.ts)
+
+## Problem
+
+You are given two integer arrays nums1 and nums2. You are tasked to implement a data structure
+that supports queries of two types:
+
+1. Add a positive integer to an element of a given index in the array nums2.
+2. Count the number of pairs (i, j) such that nums1[i] + nums2[j] equals a given
+   value (0 <= i < nums1.length and 0 <= j < nums2.length).
+
+Implement the FindSumPairs class:
+
+- FindSumPairs(int[] nums1, int[] nums2) Initializes the FindSumPairs object with two integer
+  arrays nums1 and nums2.
+- void add(int index, int val) Adds val to nums2[index], i.e., apply nums2[index] += val.
+- int count(int tot) Returns the number of pairs (i, j) such that nums1[i] + nums2[j] == tot.
+
+## Input constraints
+
+- ⚠️ Constraints have not been independently verified yet. Check the linked problem before relying on input bounds.
+
+## Examples
+
+No reviewed examples are available yet.
+
+## Practice
+
+Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+
+```bash
+bun brutecheck 1865
+bun fullcheck 1865
+```

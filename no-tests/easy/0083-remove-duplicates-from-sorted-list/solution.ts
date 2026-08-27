@@ -1,0 +1,22 @@
+/**
+ * 83. Remove Duplicates from Sorted List
+ * https://leetcode.com/problems/remove-duplicates-from-sorted-list/
+ * Difficulty: Easy
+ *
+ * Given the head of a sorted linked list, delete all duplicates such that each
+ * element appears only once. Return the linked list sorted as well.
+ */
+
+import { NotImplementedError } from "../../../DsaSolution.ts";
+
+// ---------- Types ----------
+export type Args = [];
+export type Result = unknown;
+
+// ========== START: YOUR SOLUTION ==========
+// Replace this function body. Do not edit below the END marker.
+export const solve = (): unknown => {
+  throw new NotImplementedError();
+};
+
+// ========== END: YOUR SOLUTION ==========

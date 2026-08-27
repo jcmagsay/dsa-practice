@@ -1,0 +1,35 @@
+/**
+ * 2014. Longest Subsequence Repeated k Times
+ * https://leetcode.com/problems/longest-subsequence-repeated-k-times/
+ * Difficulty: Hard
+ *
+ * You are given a string s of length n, and an integer k. You are tasked to find the longest
+ * subsequence repeated k times in string s.
+ *
+ * A subsequence is a string that can be derived from another string by deleting some or no
+ * characters without changing the order of the remaining characters.
+ *
+ * A subsequence seq is repeated k times in the string s if seq * k is a subsequence of s,
+ * where seq * k represents a string constructed by concatenating seq k times.
+ * - For example, "bba" is repeated 2 times in the string "bababcba", because the string
+ *   "bbabba", constructed by concatenating "bba" 2 times, is a subsequence of the
+ *   string "bababcba".
+ *
+ * Return the longest subsequence repeated k times in string s. If multiple such subsequences
+ * are found, return the lexicographically largest one. If there is no such subsequence,
+ * return an empty string.
+ */
+
+import { NotImplementedError } from "../../../DsaSolution.ts";
+
+// ---------- Types ----------
+export type Args = [s: unknown, k: unknown];
+export type Result = unknown;
+
+// ========== START: YOUR SOLUTION ==========
+// Replace this function body. Do not edit below the END marker.
+export const solve = (s: unknown, k: unknown): unknown => {
+  throw new NotImplementedError();
+};
+
+// ========== END: YOUR SOLUTION ==========

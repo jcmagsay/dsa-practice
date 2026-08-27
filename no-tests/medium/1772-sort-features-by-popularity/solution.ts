@@ -1,0 +1,32 @@
+/**
+ * 1772. Sort Features by Popularity
+ * https://leetcode.com/problems/sort-features-by-popularity/
+ * Difficulty: Medium
+ *
+ * You are given a string array features where features[i] is a single word that represents
+ * the name of a feature of the latest product you are working on. You have made a survey
+ * where users have reported which features they like. You are given a string array responses,
+ * where each responses[i] is a string containing space-separated words.
+ *
+ * The popularity of a feature is the number of responses[i] that contain the feature. You
+ * want to sort the features in non-increasing order by their popularity. If two features
+ * have the same popularity, order them by their original index in features. Notice that
+ * one response could contain the same feature multiple times; this feature is only counted
+ * once in its popularity.
+ *
+ * Return the features in sorted order.
+ */
+
+import { NotImplementedError } from "../../../DsaSolution.ts";
+
+// ---------- Types ----------
+export type Args = [features: unknown, responses: unknown];
+export type Result = unknown;
+
+// ========== START: YOUR SOLUTION ==========
+// Replace this function body. Do not edit below the END marker.
+export const solve = (features: unknown, responses: unknown): unknown => {
+  throw new NotImplementedError();
+};
+
+// ========== END: YOUR SOLUTION ==========

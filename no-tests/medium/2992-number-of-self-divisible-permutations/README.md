@@ -1,0 +1,40 @@
+# 2992. Number of Self-Divisible Permutations
+
+- Difficulty: **Medium**
+- [Open on LeetCode](https://leetcode.com/problems/number-of-self-divisible-permutations/)
+- [Open the TypeScript solution](./solution.ts)
+- [Open the test cases](./tests.test.ts)
+
+## Problem
+
+Given an integer n, return the number of permutations of the 1-indexed array
+nums = [1, 2, ..., n], such that it's self-divisible.
+
+A 1-indexed array a of length n is self-divisible if for every 1 <= i <= n, gcd(a[i], i) == 1.
+
+A permutation of an array is a rearrangement of the elements of that array, for example here
+are all of the permutations of the array [1, 2, 3]:
+
+- [1, 2, 3]
+- [1, 3, 2]
+- [2, 1, 3]
+- [2, 3, 1]
+- [3, 1, 2]
+- [3, 2, 1]
+
+## Input constraints
+
+- ⚠️ Constraints have not been independently verified yet. Check the linked problem before relying on input bounds.
+
+## Examples
+
+No reviewed examples are available yet.
+
+## Practice
+
+Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+
+```bash
+bun brutecheck 2992
+bun fullcheck 2992
+```

@@ -1,0 +1,38 @@
+/**
+ * 2692. Make Object Immutable
+ * https://leetcode.com/problems/make-object-immutable/
+ * Difficulty: Medium
+ *
+ * Write a function that takes an object obj and returns a new immutable version of this object.
+ *
+ * An immutable object is an object that can't be altered and will throw an error if any attempt
+ * is made to alter it.
+ *
+ * There are three types of error messages that can be produced from this new object.
+ * - Attempting to modify a key on the object will result in this error message:
+ *   - `Error Modifying: ${key}`.
+ * - Attempting to modify an index on an array will result in this error message:
+ *   - `Error Modifying Index: ${index}`.
+ * - Attempting to call a method that mutates an array will result in this error message:
+ *   - `Error Calling Method: ${methodName}`.
+ *   - You may assume the only methods that can mutate an array
+ *     are ['pop', 'push', 'shift', 'unshift', 'splice', 'sort', 'reverse'].
+ *
+ * obj is a valid JSON object or array, meaning it is the output of JSON.parse().
+ *
+ * Note that a string literal should be thrown, not an Error.
+ */
+
+import { NotImplementedError } from "../../../DsaSolution.ts";
+
+// ---------- Types ----------
+export type Args = [obj: unknown];
+export type Result = unknown;
+
+// ========== START: YOUR SOLUTION ==========
+// Replace this function body. Do not edit below the END marker.
+export const solve = (obj: unknown): unknown => {
+  throw new NotImplementedError();
+};
+
+// ========== END: YOUR SOLUTION ==========

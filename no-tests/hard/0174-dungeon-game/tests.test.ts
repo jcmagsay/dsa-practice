@@ -1,0 +1,15 @@
+import DsaSolutions, { type DsaSolution } from "../../../DsaSolution.ts";
+import { solve, type Args, type Result } from "./solution.ts";
+
+const solution: DsaSolution<Args, Result> = {
+  id: 174,
+  slug: "dungeon-game",
+  title: "Dungeon Game",
+  difficulty: "hard",
+  url: "https://leetcode.com/problems/dungeon-game/",
+  solve,
+  // TODO: replace unknown types and add reviewed core + edge cases.
+  tests: { obvious: [], edgeCases: [] },
+};
+
+DsaSolutions.register(solution);

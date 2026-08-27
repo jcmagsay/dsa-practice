@@ -1,0 +1,29 @@
+/**
+ * 518. Coin Change II
+ * https://leetcode.com/problems/coin-change-ii/
+ * Difficulty: Medium
+ *
+ * You are given an integer array coins representing coins of different denominations and
+ * an integer amount representing a total amount of money.
+ *
+ * Return the number of combinations that make up that amount. If that amount of money
+ * cannot be made up by any combination of the coins, return 0.
+ *
+ * You may assume that you have an infinite number of each kind of coin.
+ *
+ * The answer is guaranteed to fit into a signed 32-bit integer.
+ */
+
+import { NotImplementedError } from "../../../DsaSolution.ts";
+
+// ---------- Types ----------
+export type Args = [amount: unknown, coins: unknown];
+export type Result = unknown;
+
+// ========== START: YOUR SOLUTION ==========
+// Replace this function body. Do not edit below the END marker.
+export const solve = (amount: unknown, coins: unknown): unknown => {
+  throw new NotImplementedError();
+};
+
+// ========== END: YOUR SOLUTION ==========

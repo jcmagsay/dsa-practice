@@ -1,0 +1,30 @@
+# 1198. Find Smallest Common Element in All Rows
+
+- Difficulty: **Medium**
+- [Open on LeetCode](https://leetcode.com/problems/find-smallest-common-element-in-all-rows/)
+- [Open the TypeScript solution](./solution.ts)
+- [Open the test cases](./tests.test.ts)
+
+## Problem
+
+Given an m x n matrix mat where every row is sorted in strictly increasing order,
+return the smallest common element in all rows.
+
+If there is no common element, return -1.
+
+## Input constraints
+
+- ⚠️ Constraints have not been independently verified yet. Check the linked problem before relying on input bounds.
+
+## Examples
+
+No reviewed examples are available yet.
+
+## Practice
+
+Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+
+```bash
+bun brutecheck 1198
+bun fullcheck 1198
+```

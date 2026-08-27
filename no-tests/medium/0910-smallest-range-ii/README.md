@@ -1,0 +1,35 @@
+# 910. Smallest Range II
+
+- Difficulty: **Medium**
+- [Open on LeetCode](https://leetcode.com/problems/smallest-range-ii/)
+- [Open the TypeScript solution](./solution.ts)
+- [Open the test cases](./tests.test.ts)
+
+## Problem
+
+You are given an integer array nums and an integer k.
+
+For each index i where 0 <= i < nums.length, change nums[i] to be either
+nums[i] + k or nums[i] - k.
+
+The score of nums is the difference between the maximum and minimum elements
+in nums.
+
+Return the minimum score of nums after changing the values at each index.
+
+## Input constraints
+
+- ⚠️ Constraints have not been independently verified yet. Check the linked problem before relying on input bounds.
+
+## Examples
+
+No reviewed examples are available yet.
+
+## Practice
+
+Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+
+```bash
+bun brutecheck 910
+bun fullcheck 910
+```

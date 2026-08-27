@@ -1,0 +1,31 @@
+/**
+ * 2403. Minimum Time to Kill All Monsters
+ * https://leetcode.com/problems/minimum-time-to-kill-all-monsters/
+ * Difficulty: Hard
+ *
+ * You are given an integer array power where power[i] is the power of the ith monster.
+ *
+ * You start with 0 mana points, and each day you increase your mana points by gain where gain
+ * initially is equal to 1.
+ *
+ * Each day, after gaining gain mana, you can defeat a monster if your mana points are greater
+ * than or equal to the power of that monster. When you defeat a monster:
+ * - your mana points will be reset to 0, and
+ * - the value of gain increases by 1.
+ *
+ * Return the minimum number of days needed to defeat all the monsters.
+ */
+
+import { NotImplementedError } from "../../../DsaSolution.ts";
+
+// ---------- Types ----------
+export type Args = [power: unknown];
+export type Result = unknown;
+
+// ========== START: YOUR SOLUTION ==========
+// Replace this function body. Do not edit below the END marker.
+export const solve = (power: unknown): unknown => {
+  throw new NotImplementedError();
+};
+
+// ========== END: YOUR SOLUTION ==========

@@ -1,0 +1,31 @@
+/**
+ * 38. Count and Say
+ * https://leetcode.com/problems/count-and-say/
+ * Difficulty: Medium
+ *
+ * The count-and-say sequence is a sequence of digit strings defined by the recursive formula:
+ * - countAndSay(1) = "1"
+ * - countAndSay(n) is the way you would "say" the digit string from countAndSay(n-1), which is
+ *   then converted into a different digit string.
+ *
+ * To determine how you "say" a digit string, split it into the minimal number of substrings such
+ * that each substring contains exactly one unique digit. Then for each substring, say the number
+ * of digits, then say the digit. Finally, concatenate every said digit.
+ *
+ * For example, the saying and conversion for digit string "3322251":
+ * Given a positive integer n, return the nth term of the count-and-say sequence.
+ */
+
+import { NotImplementedError } from "../../../DsaSolution.ts";
+
+// ---------- Types ----------
+export type Args = [n: unknown];
+export type Result = unknown;
+
+// ========== START: YOUR SOLUTION ==========
+// Replace this function body. Do not edit below the END marker.
+export const solve = (n: unknown): unknown => {
+  throw new NotImplementedError();
+};
+
+// ========== END: YOUR SOLUTION ==========

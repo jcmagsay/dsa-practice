@@ -1,0 +1,31 @@
+/**
+ * 1178. Number of Valid Words for Each Puzzle
+ * https://leetcode.com/problems/number-of-valid-words-for-each-puzzle/
+ * Difficulty: Hard
+ *
+ * With respect to a given puzzle string, a word is valid if both the following conditions
+ * are satisfied:
+ * - word contains the first letter of puzzle.
+ * - For each letter in word, that letter is in puzzle.
+ *   - For example, if the puzzle is "abcdefg", then valid words are "faced", "cabbage",
+ *     and "baggage", while
+ *   - invalid words are "beefed" (does not include 'a') and "based" (includes 's' which
+ *     is not in the puzzle).
+ *
+ * Return an array answer, where answer[i] is the number of words in the given word list words
+ * that is valid with respect to the puzzle puzzles[i].
+ */
+
+import { NotImplementedError } from "../../../DsaSolution.ts";
+
+// ---------- Types ----------
+export type Args = [words: unknown, puzzles: unknown];
+export type Result = unknown;
+
+// ========== START: YOUR SOLUTION ==========
+// Replace this function body. Do not edit below the END marker.
+export const solve = (words: unknown, puzzles: unknown): unknown => {
+  throw new NotImplementedError();
+};
+
+// ========== END: YOUR SOLUTION ==========

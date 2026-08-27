@@ -1,0 +1,34 @@
+/**
+ * 2464. Minimum Subarrays in a Valid Split
+ * https://leetcode.com/problems/minimum-subarrays-in-a-valid-split/
+ * Difficulty: Medium
+ *
+ * You are given an integer array nums.
+ *
+ * Splitting of an integer array nums into subarrays is valid if:
+ * - the greatest common divisor of the first and last elements of each subarray is
+ *   greater than 1, and
+ * - each element of nums belongs to exactly one subarray.
+ *
+ * Return the minimum number of subarrays in a valid subarray splitting of nums.
+ * If a valid subarray splitting is not possible, return -1.
+ *
+ * Note that:
+ * - The greatest common divisor of two numbers is the largest positive integer that
+ *   evenly divides both numbers.
+ * - A subarray is a contiguous non-empty part of an array.
+ */
+
+import { NotImplementedError } from "../../../DsaSolution.ts";
+
+// ---------- Types ----------
+export type Args = [nums: unknown];
+export type Result = unknown;
+
+// ========== START: YOUR SOLUTION ==========
+// Replace this function body. Do not edit below the END marker.
+export const solve = (nums: unknown): unknown => {
+  throw new NotImplementedError();
+};
+
+// ========== END: YOUR SOLUTION ==========

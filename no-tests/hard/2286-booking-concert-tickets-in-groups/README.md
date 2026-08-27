@@ -1,0 +1,53 @@
+# 2286. Booking Concert Tickets in Groups
+
+- Difficulty: **Hard**
+- [Open on LeetCode](https://leetcode.com/problems/booking-concert-tickets-in-groups/)
+- [Open the TypeScript solution](./solution.ts)
+- [Open the test cases](./tests.test.ts)
+
+## Problem
+
+A concert hall has n rows numbered from 0 to n - 1, each with m seats, numbered from
+0 to m - 1. You need to design a ticketing system that can allocate seats in the following cases:
+
+- If a group of k spectators can sit together in a row.
+- If every member of a group of k spectators can get a seat. They may or may not sit together.
+
+Note that the spectators are very picky. Hence:
+
+- They will book seats only if each member of their group can get a seat with row number less
+  than or equal to maxRow. maxRow can vary from group to group.
+- In case there are multiple rows to choose from, the row with the smallest number is chosen.
+  If there are multiple seats to choose in the same row, the seat with the smallest number is
+  chosen.
+
+Implement the BookMyShow class:
+
+- BookMyShow(int n, int m) Initializes the object with n as number of rows and m as number of
+  seats per row.
+- int[] gather(int k, int maxRow) Returns an array of length 2 denoting the row and seat number
+  (respectively) of the first seat being allocated to the k members of the group, who must sit
+  together. In other words, it returns the smallest possible r and c such that all [c, c + k - 1]
+  seats are valid and empty in row r, and r <= maxRow. Returns [] in case it is not possible to
+  allocate seats to the group.
+- boolean scatter(int k, int maxRow) Returns true if all k members of the group can be allocated
+  seats in rows 0 to maxRow, who may or may not sit together. If the seats can be allocated, it
+  allocates k seats to the group with the smallest row numbers, and the smallest possible seat
+  numbers in each row. Otherwise, returns false.
+
+## Input constraints
+
+- ⚠️ Constraints have not been independently verified yet. Check the linked problem before relying on input bounds.
+
+## Examples
+
+No reviewed examples are available yet.
+
+## Practice
+
+Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+
+```bash
+bun brutecheck 2286
+bun fullcheck 2286
+```

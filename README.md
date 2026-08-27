@@ -1,0 +1,121 @@
+# DSA interview practice (TypeScript)
+
+A TypeScript/Bun practice workspace inspired by Josh Crozier's MIT-licensed
+[leetcode-javascript](https://github.com/JoshCrozier/leetcode-javascript) catalog.
+The upstream answers are intentionally **not** included.
+
+Reviewed exercises live under `solutions/easy`, `solutions/medium`, and
+`solutions/hard`. Every problem has its own directory:
+
+```text
+solutions/easy/0001-two-sum/
+├── README.md      # prompt, constraints, examples, and run command
+├── solution.ts    # the only file you edit
+└── tests.test.ts  # obvious and edge/outlier cases
+```
+
+All incomplete exercises live under `no-tests/` using the same directory
+structure. After types, constraints, both suites, and README proofs are reviewed,
+`bun promote <id-or-slug>` moves the problem into `solutions/` and updates the
+catalog.
+
+Every problem is a self-registering `DsaSolution` with one `solve` function and
+two layers of tests:
+
+- `obvious`: representative examples and normal happy-path inputs.
+- `edgeCases`: boundaries, outliers, duplicate values, empty/minimal inputs, and
+  other non-obvious scenarios relevant to that problem.
+
+The solution initially throws `NotImplementedError`. Replace its body without
+changing the typed signature. Every file follows the same reading order:
+problem prompt, input/output types, a clearly marked `YOUR SOLUTION` block, and
+test configuration. You normally only edit inside that marked block.
+
+Each TypeScript exercise also has an adjacent Markdown guide with a cleaner reading
+view, input constraints, links to the source problem and implementation, and the
+exact command needed to run it. A warning is shown when constraints have not yet
+been independently verified; missing bounds are never guessed.
+
+## Work on one problem
+
+```bash
+bun install
+bun run list:practice
+```
+
+Choose a problem, open its `README.md`, then edit only the marked `YOUR SOLUTION`
+block in its adjacent `solution.ts`. For example:
+
+```bash
+bun fullcheck two-sum
+```
+
+That runs both layers against the single `solve` implementation. During
+development, either layer can be isolated:
+
+```bash
+bun brutecheck two-sum
+bun fullcheck two-sum
+```
+
+The problem can also be selected by numeric ID:
+
+```bash
+bun brutecheck 1
+bun fullcheck 1
+```
+
+An unimplemented solution is shown as pending (`○`). A wrong answer or unexpected
+exception is shown as a failure (`✗`) and exits non-zero.
+
+Useful repository-wide checks:
+
+```bash
+bun run typecheck
+bun run check:practice
+bun run verify:reviewed /path/to/leetcode-javascript
+```
+
+A pending implementation is reported with `○` and does not fail the command. A
+wrong answer or unexpected exception reports `✗` and exits non-zero.
+
+The registry can find a problem by number, exact slug, or exact title. Tests use
+fresh structured clones of inputs, and a problem may define `normalize` when its
+answer ordering is intentionally flexible (see Group Anagrams).
+
+## Organization and coverage
+
+All 2,786 solution files currently present in the upstream repository are
+represented as blank TypeScript exercises: 686 easy, 1,503 medium, and 597 hard.
+`bun run list` labels each entry as either `tested` or `scaffold`.
+
+The main `solutions/` tree contains only exercises whose tests have been reviewed.
+Use `bun run list:practice` to see this set. The `no-tests/` tree contains every
+remaining scaffold, including interview-track problems still awaiting review.
+
+The first 24 problems in the review program have hand-reviewed types and tests. The
+other 2,762 files retain the upstream problem prompt but intentionally use
+`unknown[]` arguments and empty test suites until reviewed. This avoids pretending
+that mechanically generated edge cases are trustworthy. They are independently
+runnable and ready to refine as you work through them.
+
+`verify:reviewed` independently executes every reviewed assertion against the
+MIT-licensed upstream implementation. This catches incorrect expected values,
+normalization mistakes, and cases the reference implementation cannot execute.
+
+To refresh the catalog from a newer upstream checkout:
+
+```bash
+bun run import:upstream /path/to/leetcode-javascript
+```
+
+Problem descriptions and constraints are linked to LeetCode from each file.
+Upstream attribution: Copyright (c) 2019 Josh Crozier. See
+[`UPSTREAM_LICENSE.md`](./UPSTREAM_LICENSE.md).
+
+## Agent contributors
+
+Repository-aware coding agents should begin with [`AGENTS.md`](./AGENTS.md).
+Detailed layout, problem-authoring, and testing contracts live in
+[`docs/specs`](./docs/specs/README.md). A repo-local `dsa-practice` skill is
+available under `.agents/skills` for Codex-compatible agents.

@@ -1,0 +1,25 @@
+/**
+ * 445. Add Two Numbers II
+ * https://leetcode.com/problems/add-two-numbers-ii/
+ * Difficulty: Medium
+ *
+ * You are given two non-empty linked lists representing two non-negative integers. The most
+ * significant digit comes first and each of their nodes contains a single digit. Add the two
+ * numbers and return the sum as a linked list.
+ *
+ * You may assume the two numbers do not contain any leading zero, except the number 0 itself.
+ */
+
+import { NotImplementedError } from "../../../DsaSolution.ts";
+
+// ---------- Types ----------
+export type Args = [];
+export type Result = unknown;
+
+// ========== START: YOUR SOLUTION ==========
+// Replace this function body. Do not edit below the END marker.
+export const solve = (): unknown => {
+  throw new NotImplementedError();
+};
+
+// ========== END: YOUR SOLUTION ==========

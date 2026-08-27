@@ -1,0 +1,15 @@
+import DsaSolutions, { type DsaSolution } from "../../../DsaSolution.ts";
+import { solve, type Args, type Result } from "./solution.ts";
+
+const solution: DsaSolution<Args, Result> = {
+  id: 2188,
+  slug: "minimum-time-to-finish-the-race",
+  title: "Minimum Time to Finish the Race",
+  difficulty: "hard",
+  url: "https://leetcode.com/problems/minimum-time-to-finish-the-race/",
+  solve,
+  // TODO: replace unknown types and add reviewed core + edge cases.
+  tests: { obvious: [], edgeCases: [] },
+};
+
+DsaSolutions.register(solution);

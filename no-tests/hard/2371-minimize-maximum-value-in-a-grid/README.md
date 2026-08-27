@@ -1,0 +1,43 @@
+# 2371. Minimize Maximum Value in a Grid
+
+- Difficulty: **Hard**
+- [Open on LeetCode](https://leetcode.com/problems/minimize-maximum-value-in-a-grid/)
+- [Open the TypeScript solution](./solution.ts)
+- [Open the test cases](./tests.test.ts)
+
+## Problem
+
+You are given an m x n integer matrix grid containing distinct positive integers.
+
+You have to replace each integer in the matrix with a positive integer satisfying the
+following conditions:
+
+- The relative order of every two elements that are in the same row or column should stay
+  the same after the replacements.
+- The maximum number in the matrix after the replacements should be as small as possible.
+
+The relative order stays the same if for all pairs of elements in the original matrix such
+that grid[r1][c1] > grid[r2][c2] where either r1 == r2 or c1 == c2, then it must be true
+that grid[r1][c1] > grid[r2][c2] after the replacements.
+
+For example, if grid = [[2, 4, 5], [7, 3, 9]] then a good replacement could be either
+grid = [[1, 2, 3], [2, 1, 4]] or grid = [[1, 2, 3], [3, 1, 4]].
+
+Return the resulting matrix. If there are multiple answers, return any of them.
+
+## Input constraints
+
+- ⚠️ Constraints have not been independently verified yet. Check the linked problem before relying on input bounds.
+
+## Examples
+
+No reviewed examples are available yet.
+
+## Practice
+
+Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+
+```bash
+bun brutecheck 2371
+bun fullcheck 2371
+```

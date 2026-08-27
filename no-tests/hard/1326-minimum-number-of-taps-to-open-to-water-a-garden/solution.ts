@@ -1,0 +1,30 @@
+/**
+ * 1326. Minimum Number of Taps to Open to Water a Garden
+ * https://leetcode.com/problems/minimum-number-of-taps-to-open-to-water-a-garden/
+ * Difficulty: Hard
+ *
+ * There is a one-dimensional garden on the x-axis. The garden starts at the point 0 and ends at
+ * the point n. (i.e., the length of the garden is n).
+ *
+ * There are n + 1 taps located at points [0, 1, ..., n] in the garden.
+ *
+ * Given an integer n and an integer array ranges of length n + 1 where ranges[i] (0-indexed) means
+ * the i-th tap can water the area [i - ranges[i], i + ranges[i]] if it was open.
+ *
+ * Return the minimum number of taps that should be open to water the whole garden, If the garden
+ * cannot be watered return -1.
+ */
+
+import { NotImplementedError } from "../../../DsaSolution.ts";
+
+// ---------- Types ----------
+export type Args = [n: unknown, ranges: unknown];
+export type Result = unknown;
+
+// ========== START: YOUR SOLUTION ==========
+// Replace this function body. Do not edit below the END marker.
+export const solve = (n: unknown, ranges: unknown): unknown => {
+  throw new NotImplementedError();
+};
+
+// ========== END: YOUR SOLUTION ==========

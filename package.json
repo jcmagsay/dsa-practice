@@ -1,0 +1,29 @@
+{
+  "name": "typescript",
+  "module": "index.ts",
+  "type": "module",
+  "scripts": {
+    "check": "bun run index.ts",
+    "brutecheck": "bun run index.ts --suite obvious --problem",
+    "fullcheck": "bun run index.ts --suite all --problem",
+    "list": "bun run index.ts --list",
+    "list:practice": "bun run index.ts --list --practice",
+    "check:practice": "bun run index.ts --practice",
+    "import:upstream": "bun run scripts/import-upstream.ts",
+    "verify:reviewed": "bun run scripts/verify-reviewed-tests.ts",
+    "audit:test-depth": "bun run scripts/audit-test-depth.ts",
+    "normalize:problems": "bun run scripts/normalize-problem-files.ts",
+    "markdown:problems": "bun run scripts/generate-problem-markdown.ts",
+    "signatures:expand": "bun run scripts/expand-solution-signatures.ts",
+    "promote": "bun run scripts/promote-problem.ts",
+    "sync:locations": "bun run scripts/sync-review-locations.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "prettier": "^3.9.6"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,15 @@
+import DsaSolutions, { type DsaSolution } from "../../../DsaSolution.ts";
+import { solve, type Args, type Result } from "./solution.ts";
+
+const solution: DsaSolution<Args, Result> = {
+  id: 72,
+  slug: "edit-distance",
+  title: "Edit Distance",
+  difficulty: "medium",
+  url: "https://leetcode.com/problems/edit-distance/",
+  solve,
+  // TODO: replace unknown types and add reviewed core + edge cases.
+  tests: { obvious: [], edgeCases: [] },
+};
+
+DsaSolutions.register(solution);

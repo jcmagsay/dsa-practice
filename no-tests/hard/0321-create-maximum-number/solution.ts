@@ -1,0 +1,27 @@
+/**
+ * 321. Create Maximum Number
+ * https://leetcode.com/problems/create-maximum-number/
+ * Difficulty: Hard
+ *
+ * You are given two integer arrays nums1 and nums2 of lengths m and n respectively.
+ * nums1 and nums2 represent the digits of two numbers. You are also given an integer k.
+ *
+ * Create the maximum number of length k <= m + n from digits of the two numbers. The
+ * relative order of the digits from the same array must be preserved.
+ *
+ * Return an array of the k digits representing the answer.
+ */
+
+import { NotImplementedError } from "../../../DsaSolution.ts";
+
+// ---------- Types ----------
+export type Args = [nums1: unknown, nums2: unknown, k: unknown];
+export type Result = unknown;
+
+// ========== START: YOUR SOLUTION ==========
+// Replace this function body. Do not edit below the END marker.
+export const solve = (nums1: unknown, nums2: unknown, k: unknown): unknown => {
+  throw new NotImplementedError();
+};
+
+// ========== END: YOUR SOLUTION ==========

@@ -1,0 +1,30 @@
+/**
+ * 1830. Minimum Number of Operations to Make String Sorted
+ * https://leetcode.com/problems/minimum-number-of-operations-to-make-string-sorted/
+ * Difficulty: Hard
+ *
+ * You are given a string s (0-indexed). You are asked to perform the following operation on
+ * s until you get a sorted string:
+ * 1. Find the largest index i such that 1 <= i < s.length and s[i] < s[i - 1].
+ * 2. Find the largest index j such that i <= j < s.length and s[k] < s[i - 1] for all the
+ *    possible values of k in the range [i, j] inclusive.
+ * 3. Swap the two characters at indices i - 1 and j.
+ * 4. Reverse the suffix starting at index i.
+ *
+ * Return the number of operations needed to make the string sorted. Since the answer can be too
+ * large, return it modulo 109 + 7.
+ */
+
+import { NotImplementedError } from "../../../DsaSolution.ts";
+
+// ---------- Types ----------
+export type Args = [s: unknown];
+export type Result = unknown;
+
+// ========== START: YOUR SOLUTION ==========
+// Replace this function body. Do not edit below the END marker.
+export const solve = (s: unknown): unknown => {
+  throw new NotImplementedError();
+};
+
+// ========== END: YOUR SOLUTION ==========

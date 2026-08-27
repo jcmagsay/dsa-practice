@@ -1,0 +1,33 @@
+# 3397. Maximum Number of Distinct Elements After Operations
+
+- Difficulty: **Medium**
+- [Open on LeetCode](https://leetcode.com/problems/maximum-number-of-distinct-elements-after-operations/)
+- [Open the TypeScript solution](./solution.ts)
+- [Open the test cases](./tests.test.ts)
+
+## Problem
+
+You are given an integer array nums and an integer k.
+
+You are allowed to perform the following operation on each element of the array at most once:
+
+- Add an integer in the range [-k, k] to the element.
+
+Return the maximum possible number of distinct elements in nums after performing the operations.
+
+## Input constraints
+
+- ⚠️ Constraints have not been independently verified yet. Check the linked problem before relying on input bounds.
+
+## Examples
+
+No reviewed examples are available yet.
+
+## Practice
+
+Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+
+```bash
+bun brutecheck 3397
+bun fullcheck 3397
+```

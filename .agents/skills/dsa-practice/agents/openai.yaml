@@ -1,0 +1,4 @@
+interface:
+  display_name: "DSA Practice"
+  short_description: "Author and validate TypeScript DSA exercises"
+  default_prompt: "Create or improve a DSA practice problem while preserving the repository contracts."

@@ -1,0 +1,72 @@
+# 207. Course Schedule
+
+- Difficulty: **Medium**
+- [Open on LeetCode](https://leetcode.com/problems/course-schedule/)
+- [Open the TypeScript solution](./solution.ts)
+- [Open the test cases](./tests.test.ts)
+
+## Problem
+
+There are a total of numCourses courses you have to take, labeled from 0 to numCourses - 1.
+You are given an array prerequisites where prerequisites[i] = [ai, bi] indicates that you
+must take course bi first if you want to take course ai.
+
+For example, the pair [0, 1], indicates that to take course 0 you have to first take course 1.
+
+Return true if you can finish all courses. Otherwise, return false.
+
+## Input constraints
+
+- `1 <= numCourses <= 2000`
+- `0 <= prerequisites.length <= 5000`
+- Prerequisite pairs are unique.
+
+## Examples
+
+### Obvious cases
+
+**acyclic**
+
+- Input arguments: `[2,[[1,0]]]`
+- Expected: `true`
+
+**Why this is correct:** Treat each pair `[course, prerequisite]` as a directed edge. A topological traversal of `[[1,0]]` can remove all `2` courses, so completion is `true`.
+
+**cycle**
+
+- Input arguments: `[2,[[1,0],[0,1]]]`
+- Expected: `false`
+
+**Why this is correct:** Treat each pair `[course, prerequisite]` as a directed edge. A topological traversal of `[[1,0],[0,1]]` stops before removing every course because a directed cycle remains, so completion is `false`.
+
+### Edge and outlier cases
+
+**no prerequisites**
+
+- Input arguments: `[3,[]]`
+- Expected: `true`
+
+**Why this is correct:** Treat each pair `[course, prerequisite]` as a directed edge. A topological traversal of `[]` can remove all `3` courses, so completion is `true`.
+
+**disconnected cycle**
+
+- Input arguments: `[4,[[1,0],[2,3],[3,2]]]`
+- Expected: `false`
+
+**Why this is correct:** Treat each pair `[course, prerequisite]` as a directed edge. A topological traversal of `[[1,0],[2,3],[3,2]]` stops before removing every course because a directed cycle remains, so completion is `false`.
+
+**diamond dependency**
+
+- Input arguments: `[4,[[1,0],[2,0],[3,1],[3,2]]]`
+- Expected: `true`
+
+**Why this is correct:** Treat each pair `[course, prerequisite]` as a directed edge. A topological traversal of `[[1,0],[2,0],[3,1],[3,2]]` can remove all `4` courses, so completion is `true`.
+
+## Practice
+
+Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+
+```bash
+bun brutecheck 207
+bun fullcheck 207
+```
