@@ -9,7 +9,8 @@ The guide is the primary reading surface while practicing. It contains:
 3. Verified input constraints, or an explicit unverified warning.
 4. Example arguments and outputs sourced from reviewed cases, followed by a
    concrete derivation or proof connecting each input to its expected output.
-5. `bun brutecheck <id>` and `bun fullcheck <id>` commands.
+5. `bun lite <id>`, `bun hard <id>`, `bun perf <id>`, and `bun full <id>`
+   commands when performance is reviewed.
 
 Do not invent missing constraints or examples. An explanation must show the
 relevant arithmetic, invariant, witness, recurrence, traversal, or exhaustive

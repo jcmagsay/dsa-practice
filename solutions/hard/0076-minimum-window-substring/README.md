@@ -96,10 +96,11 @@ The testcases will be generated such that the answer is unique.
 
 ## Practice
 
-Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+Implement the single `solve` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:
 
 ```bash
-bun brutecheck 76
-bun fullcheck 76
-bun perfcheck 76
+bun lite 76
+bun hard 76
+bun perf 76
+bun full 76
 ```

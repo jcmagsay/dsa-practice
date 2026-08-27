@@ -99,10 +99,11 @@ The matching should cover the entire input string (not partial).
 
 ## Practice
 
-Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+Implement the single `solve` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:
 
 ```bash
-bun brutecheck 10
-bun fullcheck 10
-bun perfcheck 10
+bun lite 10
+bun hard 10
+bun perf 10
+bun full 10
 ```

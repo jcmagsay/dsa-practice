@@ -95,10 +95,11 @@ If there is no common prefix, return an empty string `""`.
 
 ## Practice
 
-Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+Implement the single `solve` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:
 
 ```bash
-bun brutecheck 14
-bun fullcheck 14
-bun perfcheck 14
+bun lite 14
+bun hard 14
+bun perf 14
+bun full 14
 ```

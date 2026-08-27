@@ -32,6 +32,6 @@ No reviewed examples are available yet.
 Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
 
 ```bash
-bun brutecheck 1830
-bun fullcheck 1830
+bun lite 1830
+bun hard 1830
 ```

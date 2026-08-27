@@ -93,10 +93,11 @@ width of each bar is 1, compute how much water it can trap after raining.
 
 ## Practice
 
-Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+Implement the single `solve` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:
 
 ```bash
-bun brutecheck 42
-bun fullcheck 42
-bun perfcheck 42
+bun lite 42
+bun hard 42
+bun perf 42
+bun full 42
 ```

@@ -97,10 +97,11 @@ An input string is valid if:
 
 ## Practice
 
-Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+Implement the single `solve` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:
 
 ```bash
-bun brutecheck 20
-bun fullcheck 20
-bun perfcheck 20
+bun lite 20
+bun hard 20
+bun perf 20
+bun full 20
 ```

@@ -92,10 +92,11 @@ Given a string `s`, find the length of the longest substring without repeating c
 
 ## Practice
 
-Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+Implement the single `solve` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:
 
 ```bash
-bun brutecheck 3
-bun fullcheck 3
-bun perfcheck 3
+bun lite 3
+bun hard 3
+bun perf 3
+bun full 3
 ```

@@ -39,6 +39,6 @@ No reviewed examples are available yet.
 Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
 
 ```bash
-bun brutecheck 458
-bun fullcheck 458
+bun lite 458
+bun hard 458
 ```

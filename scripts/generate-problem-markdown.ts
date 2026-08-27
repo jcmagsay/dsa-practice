@@ -318,8 +318,8 @@ for (const item of selectedCatalog) {
     `## Problem\n\n${cleanPrompt(comment)}\n\n` +
     `## Input constraints\n\n${limits ? limits.map((value) => `- ${value}`).join("\n") : "- ⚠️ Constraints have not been independently verified yet. Check the linked problem before relying on input bounds."}\n\n` +
     `## Examples\n\n${formatCases(item.id, DsaSolutions.find(String(item.id)))}\n\n` +
-    `## Practice\n\nImplement the single \`solve\` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:\n\n` +
-    `\`\`\`bash\nbun brutecheck ${item.id}\nbun fullcheck ${item.id}${hasPerformance ? `\nbun perfcheck ${item.id}` : ""}\n\`\`\`\n`;
+    `## Practice\n\nImplement the single \`solve\` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:\n\n` +
+    `\`\`\`bash\nbun lite ${item.id}\nbun hard ${item.id}${hasPerformance ? `\nbun perf ${item.id}\nbun full ${item.id}` : ""}\n\`\`\`\n`;
   await Bun.write(join(dirname(item.file), "README.md"), markdown);
 }
 console.log(`Generated ${selectedCatalog.length} Markdown problem guide(s).`);

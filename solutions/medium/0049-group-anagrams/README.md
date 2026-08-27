@@ -97,10 +97,11 @@ word or phrase, typically using all the original letters exactly once.
 
 ## Practice
 
-Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+Implement the single `solve` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:
 
 ```bash
-bun brutecheck 49
-bun fullcheck 49
-bun perfcheck 49
+bun lite 49
+bun hard 49
+bun perf 49
+bun full 49
 ```

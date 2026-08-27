@@ -99,10 +99,11 @@ Return true if you can finish all courses. Otherwise, return false.
 
 ## Practice
 
-Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+Implement the single `solve` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:
 
 ```bash
-bun brutecheck 207
-bun fullcheck 207
-bun perfcheck 207
+bun lite 207
+bun hard 207
+bun perf 207
+bun full 207
 ```

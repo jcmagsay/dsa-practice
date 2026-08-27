@@ -94,10 +94,11 @@ that cover all the intervals in the input.
 
 ## Practice
 
-Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+Implement the single `solve` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:
 
 ```bash
-bun brutecheck 56
-bun fullcheck 56
-bun perfcheck 56
+bun lite 56
+bun hard 56
+bun perf 56
+bun full 56
 ```

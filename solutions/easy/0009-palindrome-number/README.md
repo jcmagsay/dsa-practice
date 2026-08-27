@@ -94,10 +94,11 @@ An integer is a palindrome when it reads the same backward as forward.
 
 ## Practice
 
-Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+Implement the single `solve` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:
 
 ```bash
-bun brutecheck 9
-bun fullcheck 9
-bun perfcheck 9
+bun lite 9
+bun hard 9
+bun perf 9
+bun full 9
 ```

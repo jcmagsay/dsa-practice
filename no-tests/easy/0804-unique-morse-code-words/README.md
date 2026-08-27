@@ -41,6 +41,6 @@ No reviewed examples are available yet.
 Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
 
 ```bash
-bun brutecheck 804
-bun fullcheck 804
+bun lite 804
+bun hard 804
 ```

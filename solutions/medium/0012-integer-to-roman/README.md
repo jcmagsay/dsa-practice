@@ -117,10 +117,11 @@ Given an integer, convert it to a roman numeral.
 
 ## Practice
 
-Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+Implement the single `solve` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:
 
 ```bash
-bun brutecheck 12
-bun fullcheck 12
-bun perfcheck 12
+bun lite 12
+bun hard 12
+bun perf 12
+bun full 12
 ```

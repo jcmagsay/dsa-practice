@@ -41,7 +41,7 @@ if (args.includes("--list")) {
   process.exit(0);
 }
 
-if (!query) throw new Error("Usage: bun perfcheck <id-or-slug>");
+if (!query) throw new Error("Usage: bun perf <id-or-slug>");
 const item = catalog.find(
   (candidate) =>
     String(candidate.id) === query.toLowerCase() ||

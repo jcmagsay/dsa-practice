@@ -111,10 +111,11 @@ The algorithm for myAtoi(string s) is as follows:
 
 ## Practice
 
-Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+Implement the single `solve` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:
 
 ```bash
-bun brutecheck 8
-bun fullcheck 8
-bun perfcheck 8
+bun lite 8
+bun hard 8
+bun perf 8
+bun full 8
 ```

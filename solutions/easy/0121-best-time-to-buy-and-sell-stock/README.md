@@ -99,10 +99,11 @@ cannot achieve any profit, return 0.
 
 ## Practice
 
-Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+Implement the single `solve` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:
 
 ```bash
-bun brutecheck 121
-bun fullcheck 121
-bun perfcheck 121
+bun lite 121
+bun hard 121
+bun perf 121
+bun full 121
 ```

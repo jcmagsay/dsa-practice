@@ -100,10 +100,11 @@ And then read line by line: `"PAHNAPLSIIGYIR"`
 
 ## Practice
 
-Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+Implement the single `solve` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:
 
 ```bash
-bun brutecheck 6
-bun fullcheck 6
-bun perfcheck 6
+bun lite 6
+bun hard 6
+bun perf 6
+bun full 6
 ```

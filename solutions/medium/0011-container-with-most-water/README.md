@@ -97,10 +97,11 @@ Notice that you may not slant the container.
 
 ## Practice
 
-Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+Implement the single `solve` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:
 
 ```bash
-bun brutecheck 11
-bun fullcheck 11
-bun perfcheck 11
+bun lite 11
+bun hard 11
+bun perf 11
+bun full 11
 ```

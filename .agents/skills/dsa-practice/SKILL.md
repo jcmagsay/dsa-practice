@@ -23,8 +23,9 @@ readable `solve` function per problem.
    solution.
 5. Make constraints and expectations traceable to the prompt or a trustworthy
    source. Mark uncertainty rather than guessing.
-6. Run `bun run typecheck` and `bun fullcheck <id-or-slug>` for an edited problem.
-   Run `bun brutecheck <id-or-slug>` when suite selection changes.
+6. Run `bun run typecheck` and `bun hard <id-or-slug>` for an edited problem.
+   Run `bun lite <id-or-slug>` when suite selection changes. Run
+   `bun full <id-or-slug>` when a performance contract exists.
 
 ## Review and promote an incomplete problem
 
@@ -44,7 +45,8 @@ readable `solve` function per problem.
 5. Add verified constraints and a problem-specific example proof to the Markdown
    generator, then regenerate the README.
 6. Run the reference audit when upstream is available, plus `bun run typecheck`,
-   `bun brutecheck <id>`, and `bun fullcheck <id>`.
+   `bun lite <id>`, `bun hard <id>`, and `bun full <id>` when performance is
+   reviewed.
 7. Run `bun promote <id-or-slug>` only after review succeeds. Never move the
    directory manually or mark an empty suite reviewed.
 

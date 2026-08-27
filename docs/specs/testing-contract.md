@@ -11,7 +11,7 @@ inputs. Include every canonical example and materially different ordinary input
 shapes. It is not a separate brute-force implementation.
 
 ```bash
-bun brutecheck <id-or-slug>
+bun lite <id-or-slug>
 ```
 
 ### Edge and outlier cases
@@ -22,7 +22,7 @@ overflow, mutation, flexible ordering, disconnected structures, or adversarial
 arrangements. It contains at least 5 cases.
 
 ```bash
-bun fullcheck <id-or-slug>
+bun hard <id-or-slug>
 ```
 
 ## Accuracy requirements
@@ -49,9 +49,11 @@ bun fullcheck <id-or-slug>
 
 - `NotImplementedError` reports pending work without failing the command.
 - A wrong result or unexpected exception exits non-zero.
-- `brutecheck` selects `obvious`; its name describes first-pass checking, not a
-  second implementation.
-- `fullcheck` selects both `obvious` and `edgeCases`.
+- `lite` selects `obvious`; it is the quick, readable first pass.
+- `hard` selects both `obvious` and `edgeCases`. "Hard" refers to test depth,
+  not a separate candidate implementation.
+- `perf` runs only the performance contract.
+- `full` runs `hard` followed by `perf` and fails if either layer fails.
 
 ## Coverage reporting
 
@@ -63,7 +65,7 @@ reviewed suites change; never update its completion statuses by hand.
 ## Performance contracts
 
 Performance checks are optional, problem-specific third-layer tests stored in
-`performance.test.ts`. Run one with `bun perfcheck <id-or-slug>` and inspect
+`performance.test.ts`. Run one with `bun perf <id-or-slug>` and inspect
 coverage with `bun run perf:list`. Regenerate the tracked file inventory with
 `bun run perf:list --write` after contracts change.
 

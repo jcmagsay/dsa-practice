@@ -94,10 +94,11 @@ range [-2^31, 2^31 - 1], then return 0.
 
 ## Practice
 
-Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+Implement the single `solve` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:
 
 ```bash
-bun brutecheck 7
-bun fullcheck 7
-bun perfcheck 7
+bun lite 7
+bun hard 7
+bun perf 7
+bun full 7
 ```

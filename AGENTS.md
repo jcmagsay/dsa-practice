@@ -33,8 +33,9 @@ reads a prompt, edits one `solve` function, and runs one problem.
 
 ## Verification
 
-- One exercise: run `bun fullcheck <id-or-slug>` and `bun run typecheck`.
-- Test-suite changes: also run `bun brutecheck <id-or-slug>`.
+- One exercise: run `bun hard <id-or-slug>` and `bun run typecheck`; run
+  `bun full <id-or-slug>` when performance is reviewed.
+- Test-suite changes: also run `bun lite <id-or-slug>`.
 - Runner, registry, generator, or layout changes: run `bun run typecheck`, affected
   problem checks, `git diff --check`, and relevant architecture invariants.
 - Reviewed expectation changes: run `bun run verify:reviewed <upstream-path>` when

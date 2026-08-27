@@ -47,34 +47,37 @@ Choose a problem, open its `README.md`, then edit only the marked `YOUR SOLUTION
 block in its adjacent `solution.ts`. For example:
 
 ```bash
-bun fullcheck two-sum
+bun full two-sum
 ```
 
-That runs both layers against the single `solve` implementation. During
-development, either layer can be isolated:
+That runs every correctness and performance layer against the single `solve`
+implementation. During development, each confidence level can be selected:
 
 ```bash
-bun brutecheck two-sum
-bun fullcheck two-sum
+bun lite two-sum  # obvious correctness cases
+bun hard two-sum  # obvious + edge/outlier correctness cases
+bun perf two-sum  # performance only
+bun full two-sum  # hard + performance
 ```
 
 The problem can also be selected by numeric ID:
 
 ```bash
-bun brutecheck 1
-bun fullcheck 1
-bun perfcheck 1
+bun lite 1
+bun hard 1
+bun perf 1
+bun full 1
 ```
 
 An unimplemented solution is shown as pending (`○`). A wrong answer or unexpected
 exception is shown as a failure (`✗`) and exits non-zero.
 
-When a reviewed problem has an advanced performance contract, `bun perfcheck`
+When a reviewed problem has an advanced performance contract, `bun perf`
 runs its constraint-scale case in an isolated process with a hard deadline. The
 case must also validate correctness:
 
 ```bash
-bun perfcheck two-sum
+bun perf two-sum
 bun run perf:list
 bun run perf:list --write
 ```

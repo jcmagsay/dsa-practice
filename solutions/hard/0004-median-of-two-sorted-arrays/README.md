@@ -98,10 +98,11 @@ You may assume nums1 and nums2 cannot be both empty.
 
 ## Practice
 
-Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+Implement the single `solve` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:
 
 ```bash
-bun brutecheck 4
-bun fullcheck 4
-bun perfcheck 4
+bun lite 4
+bun hard 4
+bun perf 4
+bun full 4
 ```

@@ -31,7 +31,7 @@ all benchmark inputs, validators, deadlines, and complexity claims out of
 ## Run and report
 
 ```bash
-bun perfcheck <id-or-slug>
+bun perf <id-or-slug>
 bun run perf:list
 bun run perf:list --write
 ```
@@ -47,7 +47,7 @@ After adding or removing a contract, run `bun run perf:list --write` to refresh
 `docs/performance-report.md`. Treat the executable presence of
 `performance.test.ts` as the source of truth; do not mark coverage by hand.
 
-When adding a contract, run `bun run typecheck`, `bun fullcheck <id>`, and
-`bun perfcheck <id>`. Do not add performance coverage to an unreviewed scaffold
+When adding a contract, run `bun run typecheck`, `bun hard <id>`, and
+`bun perf <id>`. Do not add performance coverage to an unreviewed scaffold
 unless its signature, constraints, validator, and expected complexity have been
 independently reviewed.

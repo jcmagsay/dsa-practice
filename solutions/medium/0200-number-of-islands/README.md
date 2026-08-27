@@ -96,10 +96,11 @@ or vertically. You may assume all four edges of the grid are all surrounded by w
 
 ## Practice
 
-Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+Implement the single `solve` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:
 
 ```bash
-bun brutecheck 200
-bun fullcheck 200
-bun perfcheck 200
+bun lite 200
+bun hard 200
+bun perf 200
+bun full 200
 ```

@@ -98,10 +98,11 @@ You may assume the two numbers do not contain any leading zero, except the numbe
 
 ## Practice
 
-Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+Implement the single `solve` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:
 
 ```bash
-bun brutecheck 2
-bun fullcheck 2
-bun perfcheck 2
+bun lite 2
+bun hard 2
+bun perf 2
+bun full 2
 ```

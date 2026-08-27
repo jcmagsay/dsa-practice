@@ -97,10 +97,11 @@ You must write an algorithm with O(log n) runtime complexity.
 
 ## Practice
 
-Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+Implement the single `solve` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:
 
 ```bash
-bun brutecheck 704
-bun fullcheck 704
-bun perfcheck 704
+bun lite 704
+bun hard 704
+bun perf 704
+bun full 704
 ```

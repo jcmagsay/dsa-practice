@@ -98,10 +98,11 @@ You must write an algorithm that runs in O(n) time and without using the divisio
 
 ## Practice
 
-Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+Implement the single `solve` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:
 
 ```bash
-bun brutecheck 238
-bun fullcheck 238
-bun perfcheck 238
+bun lite 238
+bun hard 238
+bun perf 238
+bun full 238
 ```

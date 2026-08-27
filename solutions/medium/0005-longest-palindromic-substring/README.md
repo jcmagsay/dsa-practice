@@ -92,10 +92,11 @@ Given a string `s`, return the longest palindromic substring in `s`.
 
 ## Practice
 
-Implement the single `solve` function in the adjacent TypeScript file. Run the obvious cases first, then the complete suite:
+Implement the single `solve` function in the adjacent TypeScript file. Start with the readable cases, then increase confidence:
 
 ```bash
-bun brutecheck 5
-bun fullcheck 5
-bun perfcheck 5
+bun lite 5
+bun hard 5
+bun perf 5
+bun full 5
 ```
