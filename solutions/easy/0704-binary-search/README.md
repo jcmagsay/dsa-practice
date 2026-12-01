@@ -19,81 +19,47 @@ You must write an algorithm with O(log n) runtime complexity.
 - `-10^4 <= nums[i], target <= 10^4`
 - `nums` is sorted with unique values.
 
-## Examples
+## Examples and test coverage
 
-### Obvious cases
+### Lite · core behavior
 
-**target present**
+- **target present**
+  - Input: `[[-1,0,3,5,9,12],9]`
+  - Expected: `4`
+- **target is first**
+  - Input: `[[1,3,5,7,9],1]`
+  - Expected: `0`
+- **target is last**
+  - Input: `[[1,3,5,7,9],9]`
+  - Expected: `4`
+- **finds a negative target**
+  - Input: `[[-10,-4,0,6,12],-4]`
+  - Expected: `1`
+- **target is middle**
+  - Input: `[[2,4,6,8,10],6]`
+  - Expected: `2`
 
-- Input arguments: `[[-1,0,3,5,9,12],9]`
-- Expected: `4`
+### Hard · edge and outlier behavior
 
-**Why this is correct:** The sorted array has `nums[4] = 9 = 9`, so index `4` is correct.
+- **target absent**
+  - Input: `[[-1,0,3,5,9,12],2]`
+  - Expected: `-1`
+- **single match**
+  - Input: `[[5],5]`
+  - Expected: `0`
+- **single miss**
+  - Input: `[[5],-5]`
+  - Expected: `-1`
+- **target below two elements**
+  - Input: `[[2,4],1]`
+  - Expected: `-1`
+- **target above two elements**
+  - Input: `[[2,4],5]`
+  - Expected: `-1`
 
-**target is first**
+### Performance · O(log n)
 
-- Input arguments: `[[1,3,5,7,9],1]`
-- Expected: `0`
-
-**Why this is correct:** The sorted array has `nums[0] = 1 = 1`, so index `0` is correct.
-
-**target is last**
-
-- Input arguments: `[[1,3,5,7,9],9]`
-- Expected: `4`
-
-**Why this is correct:** The sorted array has `nums[4] = 9 = 9`, so index `4` is correct.
-
-**finds a negative target**
-
-- Input arguments: `[[-10,-4,0,6,12],-4]`
-- Expected: `1`
-
-**Why this is correct:** The sorted array has `nums[1] = -4 = -4`, so index `1` is correct.
-
-**target is middle**
-
-- Input arguments: `[[2,4,6,8,10],6]`
-- Expected: `2`
-
-**Why this is correct:** The sorted array has `nums[2] = 6 = 6`, so index `2` is correct.
-
-### Edge and outlier cases
-
-**target absent**
-
-- Input arguments: `[[-1,0,3,5,9,12],2]`
-- Expected: `-1`
-
-**Why this is correct:** The target `2` does not occur in the sorted array `[-1,0,3,5,9,12]`, so the required sentinel is `-1`.
-
-**single match**
-
-- Input arguments: `[[5],5]`
-- Expected: `0`
-
-**Why this is correct:** The sorted array has `nums[0] = 5 = 5`, so index `0` is correct.
-
-**single miss**
-
-- Input arguments: `[[5],-5]`
-- Expected: `-1`
-
-**Why this is correct:** The target `-5` does not occur in the sorted array `[5]`, so the required sentinel is `-1`.
-
-**target below two elements**
-
-- Input arguments: `[[2,4],1]`
-- Expected: `-1`
-
-**Why this is correct:** The target `1` does not occur in the sorted array `[2,4]`, so the required sentinel is `-1`.
-
-**target above two elements**
-
-- Input arguments: `[[2,4],5]`
-- Expected: `-1`
-
-**Why this is correct:** The target `5` does not occur in the sorted array `[2,4]`, so the required sentinel is `-1`.
+- search growth remains logarithmic (n = 10,000)
 
 ## Practice
 

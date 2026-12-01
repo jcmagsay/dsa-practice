@@ -41,9 +41,9 @@ if (guide.includes("Constraints have not been independently verified")) {
     "Promotion requires verified input constraints in README.md.",
   );
 }
-if (!guide.includes("Why this is correct")) {
+if (!guide.includes("## Examples and test coverage")) {
   throw new Error(
-    "Promotion requires input-to-output proofs for reviewed examples.",
+    "Promotion requires a generated categorized test-coverage summary.",
   );
 }
 

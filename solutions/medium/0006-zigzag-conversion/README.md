@@ -22,81 +22,47 @@ And then read line by line: `"PAHNAPLSIIGYIR"`
 - `1 <= s.length <= 1000`
 - `1 <= numRows <= 1000`
 
-## Examples
+## Examples and test coverage
 
-### Obvious cases
+### Lite · core behavior
 
-**three rows**
+- **three rows**
+  - Input: `["PAYPALISHIRING",3]`
+  - Expected: `"PAHNAPLSIIGYIR"`
+- **two-row cycle**
+  - Input: `["ABCDEFG",2]`
+  - Expected: `"ACEGBDF"`
+- **three-row short alphabet**
+  - Input: `["ABCDEFG",3]`
+  - Expected: `"AEBDFCG"`
+- **four-row short alphabet**
+  - Input: `["ABCDEFG",4]`
+  - Expected: `"AGBFCED"`
+- **two rows with odd length**
+  - Input: `["HELLO",2]`
+  - Expected: `"HLOEL"`
 
-- Input arguments: `["PAYPALISHIRING",3]`
-- Expected: `"PAHNAPLSIIGYIR"`
+### Hard · edge and outlier behavior
 
-**Why this is correct:** Writing characters down and diagonally up produces rows `["PAHN","APLSIIG","YIR"]`. Reading those rows in order gives `PAHNAPLSIIGYIR = PAHNAPLSIIGYIR`.
+- **four rows**
+  - Input: `["PAYPALISHIRING",4]`
+  - Expected: `"PINALSIGYAHRPI"`
+- **one row**
+  - Input: `["ABCDE",1]`
+  - Expected: `"ABCDE"`
+- **more rows than characters**
+  - Input: `["AB",5]`
+  - Expected: `"AB"`
+- **rows equal character count**
+  - Input: `["ABC",3]`
+  - Expected: `"ABC"`
+- **maximum rows with one character**
+  - Input: `["Z",1000]`
+  - Expected: `"Z"`
 
-**two-row cycle**
+### Performance · O(n)
 
-- Input arguments: `["ABCDEFG",2]`
-- Expected: `"ACEGBDF"`
-
-**Why this is correct:** Writing characters down and diagonally up produces rows `["ACEG","BDF"]`. Reading those rows in order gives `ACEGBDF = ACEGBDF`.
-
-**three-row short alphabet**
-
-- Input arguments: `["ABCDEFG",3]`
-- Expected: `"AEBDFCG"`
-
-**Why this is correct:** Writing characters down and diagonally up produces rows `["AE","BDF","CG"]`. Reading those rows in order gives `AEBDFCG = AEBDFCG`.
-
-**four-row short alphabet**
-
-- Input arguments: `["ABCDEFG",4]`
-- Expected: `"AGBFCED"`
-
-**Why this is correct:** Writing characters down and diagonally up produces rows `["AG","BF","CE","D"]`. Reading those rows in order gives `AGBFCED = AGBFCED`.
-
-**two rows with odd length**
-
-- Input arguments: `["HELLO",2]`
-- Expected: `"HLOEL"`
-
-**Why this is correct:** Writing characters down and diagonally up produces rows `["HLO","EL"]`. Reading those rows in order gives `HLOEL = HLOEL`.
-
-### Edge and outlier cases
-
-**four rows**
-
-- Input arguments: `["PAYPALISHIRING",4]`
-- Expected: `"PINALSIGYAHRPI"`
-
-**Why this is correct:** Writing characters down and diagonally up produces rows `["PIN","ALSIG","YAHR","PI"]`. Reading those rows in order gives `PINALSIGYAHRPI = PINALSIGYAHRPI`.
-
-**one row**
-
-- Input arguments: `["ABCDE",1]`
-- Expected: `"ABCDE"`
-
-**Why this is correct:** Writing characters down and diagonally up produces rows `["A"]`. Reading those rows in order gives `A = ABCDE`.
-
-**more rows than characters**
-
-- Input arguments: `["AB",5]`
-- Expected: `"AB"`
-
-**Why this is correct:** Writing characters down and diagonally up produces rows `["A","B","","",""]`. Reading those rows in order gives `AB = AB`.
-
-**rows equal character count**
-
-- Input arguments: `["ABC",3]`
-- Expected: `"ABC"`
-
-**Why this is correct:** Writing characters down and diagonally up produces rows `["A","B","C"]`. Reading those rows in order gives `ABC = ABC`.
-
-**maximum rows with one character**
-
-- Input arguments: `["Z",1000]`
-- Expected: `"Z"`
-
-**Why this is correct:** Writing characters down and diagonally up produces rows `["Z","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]`. Reading those rows in order gives `Z = Z`.
+- converts maximum-length text (n = 1,000)
 
 ## Practice
 

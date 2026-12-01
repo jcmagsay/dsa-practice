@@ -16,13 +16,31 @@
 import { NotImplementedError } from "../../../DsaSolution.ts";
 
 // ---------- Types ----------
-export type Args = [mountain: unknown];
-export type Result = unknown;
+export type Args = [mountain: number[]];
+export type Result = number[];
 
 // ========== START: YOUR SOLUTION ==========
 // Replace this function body. Do not edit below the END marker.
-export const solve = (mountain: unknown): unknown => {
-  throw new NotImplementedError();
+export const solve = (mountain: number[]): number[] => {
+
+  if (!mountain.length || mountain.length < 3) {
+    return [];
+  }
+
+  let peaks: number[] = [];
+
+  for (let i: number = 1; i < mountain.length - 1; i++) {
+    const prev = Number(mountain[i - 1]);
+    const current = Number(mountain[i]);
+    const next = Number(mountain[i + 1]);
+
+    if (prev < current && current > next) {
+      peaks.push(i);
+    }
+
+  }
+
+  return peaks;
 };
 
 // ========== END: YOUR SOLUTION ==========

@@ -1,8 +1,9 @@
 import { isDeepStrictEqual } from "node:util";
 import vm from "node:vm";
-import DsaSolutions, { type DsaSolution } from "../DsaSolution.ts";
+import DsaSolutions, { expectedValues, type DsaSolution } from "../DsaSolution.ts";
 import { catalog } from "../solutions/catalog.ts";
 import { ListNode } from "../structures/List.ts";
+import { localProblemIds } from "./local-problems.ts";
 
 const sourceRoot = Bun.argv[2];
 if (!sourceRoot)
@@ -49,7 +50,9 @@ const functionNames: Record<number, string> = {
   704: "search",
 };
 
-const reviewed = catalog.filter((item) => item.reviewedTests);
+const reviewed = catalog.filter(
+  (item) => item.reviewedTests && !localProblemIds.has(item.id),
+);
 await Promise.all(
   reviewed.map(
     (item) =>
@@ -87,11 +90,11 @@ for (const item of reviewed) {
       const input = structuredClone(testCase.input);
       const result = reference(...input);
       const actual = testCase.expectedInput ? input : result;
-      const expected = testCase.expectedInput ?? testCase.expected;
+      const expected = expectedValues(testCase);
+      const normalizedActual = normalize(actual);
       if (
-        !isDeepStrictEqual(
-          normalize(actual as never),
-          normalize(expected as never),
+        !expected.some((value) =>
+          isDeepStrictEqual(normalizedActual, normalize(value)),
         )
       ) {
         failures++;

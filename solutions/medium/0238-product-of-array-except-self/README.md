@@ -20,81 +20,47 @@ You must write an algorithm that runs in O(n) time and without using the divisio
 - `-30 <= nums[i] <= 30`
 - Every prefix or suffix product fits a signed 32-bit integer.
 
-## Examples
+## Examples and test coverage
 
-### Obvious cases
+### Lite · core behavior
 
-**positive numbers**
+- **positive numbers**
+  - Input: `[[1,2,3,4]]`
+  - Expected: `[24,12,8,6]`
+- **mixed signs without zero**
+  - Input: `[[-1,1,-3,3]]`
+  - Expected: `[-9,9,-3,3]`
+- **three positive factors**
+  - Input: `[[2,3,5]]`
+  - Expected: `[15,10,6]`
+- **all ones**
+  - Input: `[[1,1,1]]`
+  - Expected: `[1,1,1]`
+- **three negative factors**
+  - Input: `[[-2,-3,-4]]`
+  - Expected: `[12,8,6]`
 
-- Input arguments: `[[1,2,3,4]]`
-- Expected: `[24,12,8,6]`
+### Hard · edge and outlier behavior
 
-**Why this is correct:** For each index `i`, compute `product(nums[j])` for every `j != i`. Applied to `[1,2,3,4]`, these products are `[24,12,8,6]`; zero entries naturally make the affected products zero.
+- **one zero**
+  - Input: `[[-1,1,0,-3,3]]`
+  - Expected: `[0,0,9,0,0]`
+- **two zeroes**
+  - Input: `[[0,2,0,4]]`
+  - Expected: `[0,0,0,0]`
+- **two entries**
+  - Input: `[[2,3]]`
+  - Expected: `[3,2]`
+- **zero at first index**
+  - Input: `[[0,1,2,3]]`
+  - Expected: `[6,0,0,0]`
+- **ones preserve alternating signs**
+  - Input: `[[-1,1,1,-1]]`
+  - Expected: `[-1,1,1,-1]`
 
-**mixed signs without zero**
+### Performance · O(n)
 
-- Input arguments: `[[-1,1,-3,3]]`
-- Expected: `[-9,9,-3,3]`
-
-**Why this is correct:** For each index `i`, compute `product(nums[j])` for every `j != i`. Applied to `[-1,1,-3,3]`, these products are `[-9,9,-3,3]`; zero entries naturally make the affected products zero.
-
-**three positive factors**
-
-- Input arguments: `[[2,3,5]]`
-- Expected: `[15,10,6]`
-
-**Why this is correct:** For each index `i`, compute `product(nums[j])` for every `j != i`. Applied to `[2,3,5]`, these products are `[15,10,6]`; zero entries naturally make the affected products zero.
-
-**all ones**
-
-- Input arguments: `[[1,1,1]]`
-- Expected: `[1,1,1]`
-
-**Why this is correct:** For each index `i`, compute `product(nums[j])` for every `j != i`. Applied to `[1,1,1]`, these products are `[1,1,1]`; zero entries naturally make the affected products zero.
-
-**three negative factors**
-
-- Input arguments: `[[-2,-3,-4]]`
-- Expected: `[12,8,6]`
-
-**Why this is correct:** For each index `i`, compute `product(nums[j])` for every `j != i`. Applied to `[-2,-3,-4]`, these products are `[12,8,6]`; zero entries naturally make the affected products zero.
-
-### Edge and outlier cases
-
-**one zero**
-
-- Input arguments: `[[-1,1,0,-3,3]]`
-- Expected: `[0,0,9,0,0]`
-
-**Why this is correct:** For each index `i`, compute `product(nums[j])` for every `j != i`. Applied to `[-1,1,0,-3,3]`, these products are `[0,0,9,0,0]`; zero entries naturally make the affected products zero.
-
-**two zeroes**
-
-- Input arguments: `[[0,2,0,4]]`
-- Expected: `[0,0,0,0]`
-
-**Why this is correct:** For each index `i`, compute `product(nums[j])` for every `j != i`. Applied to `[0,2,0,4]`, these products are `[0,0,0,0]`; zero entries naturally make the affected products zero.
-
-**two entries**
-
-- Input arguments: `[[2,3]]`
-- Expected: `[3,2]`
-
-**Why this is correct:** For each index `i`, compute `product(nums[j])` for every `j != i`. Applied to `[2,3]`, these products are `[3,2]`; zero entries naturally make the affected products zero.
-
-**zero at first index**
-
-- Input arguments: `[[0,1,2,3]]`
-- Expected: `[6,0,0,0]`
-
-**Why this is correct:** For each index `i`, compute `product(nums[j])` for every `j != i`. Applied to `[0,1,2,3]`, these products are `[6,0,0,0]`; zero entries naturally make the affected products zero.
-
-**ones preserve alternating signs**
-
-- Input arguments: `[[-1,1,1,-1]]`
-- Expected: `[-1,1,1,-1]`
-
-**Why this is correct:** For each index `i`, compute `product(nums[j])` for every `j != i`. Applied to `[-1,1,1,-1]`, these products are `[-1,1,1,-1]`; zero entries naturally make the affected products zero.
+- processes maximum-length array (n = 100,000)
 
 ## Practice
 

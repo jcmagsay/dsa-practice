@@ -34,7 +34,7 @@ incomplete scaffold, including interview-track problems awaiting review. Locatio
 is a status guarantee, not a popularity label.
 
 Do not move a directory manually. After completing its types, constraints, both
-test suites, and README proofs, run `bun promote <id-or-slug>`. Use
+test suites, and README coverage summary, run `bun promote <id-or-slug>`. Use
 `bun run sync:locations` to repair mismatches between location and catalog status.
 
 ## Runtime flow

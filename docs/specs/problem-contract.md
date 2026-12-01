@@ -7,16 +7,16 @@ The guide is the primary reading surface while practicing. It contains:
 1. Problem number, title, difficulty, and useful links.
 2. A readable problem statement.
 3. Verified input constraints, or an explicit unverified warning.
-4. Example arguments and outputs sourced from reviewed cases, followed by a
-   concrete derivation or proof connecting each input to its expected output.
+4. A scannable, categorized list of lite, hard, and performance examples. Every
+   correctness example retains its input and expected output as compact nested
+   bullets; omit long proof paragraphs.
 5. `bun lite <id>`, `bun hard <id>`, `bun perf <id>`, and `bun full <id>`
    commands when performance is reviewed.
 
-Do not invent missing constraints or examples. An explanation must show the
-relevant arithmetic, invariant, witness, recurrence, traversal, or exhaustive
-argument; merely restating the expected output is insufficient. Regenerate
-Markdown after reviewed test data changes so documentation and executable cases
-stay synchronized.
+Keep the executable source of inputs and expected outputs in `tests.test.ts` and
+mirror them compactly in the README. Put a concise `rationale` on cases whose
+purpose is not already clear from the name; the runner prints it only when the
+case fails. Regenerate Markdown after reviewed test data changes.
 
 ## solution.ts
 
@@ -42,11 +42,13 @@ reference solutions in this file.
 This file owns `DsaSolution` registration, test cases, fixtures, and output
 normalization. It imports `solve` and exported types from `solution.ts`. Assertion
 helpers for lists, trees, graphs, or stateful inputs belong here.
+Case rationales explain the invariant, boundary, or bug pattern being checked;
+they are debugging output, not README prose.
 
 ## Promotion
 
 Develop an incomplete problem in `no-tests/`. Verify its types, constraints,
-obvious suite, edge/outlier suite, expected values, and README proof support, then
+obvious suite, edge/outlier suite, expected values, and README coverage summary, then
 run:
 
 ```bash

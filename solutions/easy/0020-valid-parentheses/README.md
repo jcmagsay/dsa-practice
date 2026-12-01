@@ -19,81 +19,47 @@ An input string is valid if:
 - `1 <= s.length <= 10^4`
 - `s` contains only `()[]{}`.
 
-## Examples
+## Examples and test coverage
 
-### Obvious cases
+### Lite · core behavior
 
-**nested pairs**
+- **nested pairs**
+  - Input: `["([]){}"]`
+  - Expected: `true`
+- **crossing pairs**
+  - Input: `["([)]"]`
+  - Expected: `false`
+- **adjacent pairs**
+  - Input: `["()[]{}"]`
+  - Expected: `true`
+- **mixed nested pair**
+  - Input: `["{[]}"]`
+  - Expected: `true`
+- **repeated nesting**
+  - Input: `["((()))"]`
+  - Expected: `true`
 
-- Input arguments: `["([]){}"]`
-- Expected: `true`
+### Hard · edge and outlier behavior
 
-**Why this is correct:** Scanning `([]){}` with a stack, each closing bracket must remove its matching most-recent opener. The scan finishes with no mismatch and an empty stack, so the result is `true`.
+- **empty**
+  - Input: `[""]`
+  - Expected: `true`
+- **unmatched closer**
+  - Input: `["]"]`
+  - Expected: `false`
+- **unmatched opener**
+  - Input: `["(("]`
+  - Expected: `false`
+- **odd-length partial nesting**
+  - Input: `["(()"]`
+  - Expected: `false`
+- **correct symbols close in wrong order**
+  - Input: `["{[}]"]`
+  - Expected: `false`
 
-**crossing pairs**
+### Performance · O(n)
 
-- Input arguments: `["([)]"]`
-- Expected: `false`
-
-**Why this is correct:** Scanning `([)]` with a stack, each closing bracket must remove its matching most-recent opener. The scan encounters a mismatch or leaves an opener unmatched, so the result is `false`.
-
-**adjacent pairs**
-
-- Input arguments: `["()[]{}"]`
-- Expected: `true`
-
-**Why this is correct:** Scanning `()[]{}` with a stack, each closing bracket must remove its matching most-recent opener. The scan finishes with no mismatch and an empty stack, so the result is `true`.
-
-**mixed nested pair**
-
-- Input arguments: `["{[]}"]`
-- Expected: `true`
-
-**Why this is correct:** Scanning `{[]}` with a stack, each closing bracket must remove its matching most-recent opener. The scan finishes with no mismatch and an empty stack, so the result is `true`.
-
-**repeated nesting**
-
-- Input arguments: `["((()))"]`
-- Expected: `true`
-
-**Why this is correct:** Scanning `((()))` with a stack, each closing bracket must remove its matching most-recent opener. The scan finishes with no mismatch and an empty stack, so the result is `true`.
-
-### Edge and outlier cases
-
-**empty**
-
-- Input arguments: `[""]`
-- Expected: `true`
-
-**Why this is correct:** Scanning `` with a stack, each closing bracket must remove its matching most-recent opener. The scan finishes with no mismatch and an empty stack, so the result is `true`.
-
-**unmatched closer**
-
-- Input arguments: `["]"]`
-- Expected: `false`
-
-**Why this is correct:** Scanning `]` with a stack, each closing bracket must remove its matching most-recent opener. The scan encounters a mismatch or leaves an opener unmatched, so the result is `false`.
-
-**unmatched opener**
-
-- Input arguments: `["(("]`
-- Expected: `false`
-
-**Why this is correct:** Scanning `((` with a stack, each closing bracket must remove its matching most-recent opener. The scan encounters a mismatch or leaves an opener unmatched, so the result is `false`.
-
-**odd-length partial nesting**
-
-- Input arguments: `["(()"]`
-- Expected: `false`
-
-**Why this is correct:** Scanning `(()` with a stack, each closing bracket must remove its matching most-recent opener. The scan encounters a mismatch or leaves an opener unmatched, so the result is `false`.
-
-**correct symbols close in wrong order**
-
-- Input arguments: `["{[}]"]`
-- Expected: `false`
-
-**Why this is correct:** Scanning `{[}]` with a stack, each closing bracket must remove its matching most-recent opener. The scan encounters a mismatch or leaves an opener unmatched, so the result is `false`.
+- scans maximum-length nesting (n = 10,000)
 
 ## Practice
 

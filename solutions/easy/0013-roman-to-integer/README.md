@@ -40,81 +40,47 @@ Given a roman numeral, convert it to an integer.
 - `1 <= s.length <= 15`
 - `s` is a valid Roman numeral in `[1, 3999]`.
 
-## Examples
+## Examples and test coverage
 
-### Obvious cases
+### Lite · core behavior
 
-**additive**
+- **additive**
+  - Input: `["III"]`
+  - Expected: `3`
+- **subtractive**
+  - Input: `["MCMXCIV"]`
+  - Expected: `1994`
+- **mixed additive symbols**
+  - Input: `["LVIII"]`
+  - Expected: `58`
+- **ones-place subtraction**
+  - Input: `["IX"]`
+  - Expected: `9`
+- **descending symbols**
+  - Input: `["DCXXI"]`
+  - Expected: `621`
 
-- Input arguments: `["III"]`
-- Expected: `3`
+### Hard · edge and outlier behavior
 
-**Why this is correct:** Reading a symbol as negative only when a larger symbol follows gives terms `1 + 1 + 1`. Their sum is `3 = 3`.
+- **single symbol**
+  - Input: `["I"]`
+  - Expected: `1`
+- **multiple subtractive pairs**
+  - Input: `["XLIX"]`
+  - Expected: `49`
+- **maximum**
+  - Input: `["MMMCMXCIX"]`
+  - Expected: `3999`
+- **smallest subtractive pair**
+  - Input: `["IV"]`
+  - Expected: `4`
+- **hundreds-place subtractive pair**
+  - Input: `["CD"]`
+  - Expected: `400`
 
-**subtractive**
+### Performance · O(n)
 
-- Input arguments: `["MCMXCIV"]`
-- Expected: `1994`
-
-**Why this is correct:** Reading a symbol as negative only when a larger symbol follows gives terms `1000 + -100 + 1000 + -10 + 100 + -1 + 5`. Their sum is `1994 = 1994`.
-
-**mixed additive symbols**
-
-- Input arguments: `["LVIII"]`
-- Expected: `58`
-
-**Why this is correct:** Reading a symbol as negative only when a larger symbol follows gives terms `50 + 5 + 1 + 1 + 1`. Their sum is `58 = 58`.
-
-**ones-place subtraction**
-
-- Input arguments: `["IX"]`
-- Expected: `9`
-
-**Why this is correct:** Reading a symbol as negative only when a larger symbol follows gives terms `-1 + 10`. Their sum is `9 = 9`.
-
-**descending symbols**
-
-- Input arguments: `["DCXXI"]`
-- Expected: `621`
-
-**Why this is correct:** Reading a symbol as negative only when a larger symbol follows gives terms `500 + 100 + 10 + 10 + 1`. Their sum is `621 = 621`.
-
-### Edge and outlier cases
-
-**single symbol**
-
-- Input arguments: `["I"]`
-- Expected: `1`
-
-**Why this is correct:** Reading a symbol as negative only when a larger symbol follows gives terms `1`. Their sum is `1 = 1`.
-
-**multiple subtractive pairs**
-
-- Input arguments: `["XLIX"]`
-- Expected: `49`
-
-**Why this is correct:** Reading a symbol as negative only when a larger symbol follows gives terms `-10 + 50 + -1 + 10`. Their sum is `49 = 49`.
-
-**maximum**
-
-- Input arguments: `["MMMCMXCIX"]`
-- Expected: `3999`
-
-**Why this is correct:** Reading a symbol as negative only when a larger symbol follows gives terms `1000 + 1000 + 1000 + -100 + 1000 + -10 + 100 + -1 + 10`. Their sum is `3999 = 3999`.
-
-**smallest subtractive pair**
-
-- Input arguments: `["IV"]`
-- Expected: `4`
-
-**Why this is correct:** Reading a symbol as negative only when a larger symbol follows gives terms `-1 + 5`. Their sum is `4 = 4`.
-
-**hundreds-place subtractive pair**
-
-- Input arguments: `["CD"]`
-- Expected: `400`
-
-**Why this is correct:** Reading a symbol as negative only when a larger symbol follows gives terms `-100 + 500`. Their sum is `400 = 400`.
+- parses a maximum-value numeral (9 symbols)
 
 ## Practice
 

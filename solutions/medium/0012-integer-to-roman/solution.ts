@@ -32,11 +32,27 @@
  * Given an integer, convert it to a roman numeral.
  */
 
-import { NotImplementedError as TODO } from "../../../DsaSolution.ts";
 // ---------- Types ----------
-export type A = [number];
-export type R = string; // ========== START: YOUR SOLUTION ==========
+export type A = [num: number];
+export type R = string;
+
+// ========== START: YOUR SOLUTION ==========
 // Replace this function body. Do not edit below the END marker.
-export const solve = (n: number): string => {
-  throw new TODO();
-}; // ========== END: YOUR SOLUTION ==========
+export const solve = (num: number): string => {
+  const symbols = [
+    [1000, "M"], [900, "CM"], [500, "D"], [400, "CD"],
+    [100, "C"], [90, "XC"], [50, "L"], [40, "XL"],
+    [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"],
+  ] as const;
+  let remaining = num;
+  let roman = "";
+
+  for (const [value, symbol] of symbols) {
+    const count = Math.floor(remaining / value);
+    roman += symbol.repeat(count);
+    remaining %= value;
+  }
+
+  return roman;
+};
+// ========== END: YOUR SOLUTION ==========

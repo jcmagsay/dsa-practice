@@ -1,4 +1,4 @@
-import { isDeepStrictEqual } from "node:util";
+import { inspect, isDeepStrictEqual } from "node:util";
 export type Difficulty = "easy" | "medium" | "hard";
 export type TestSuite = "obvious" | "edge-cases";
 export class NotImplementedError extends Error {
@@ -8,9 +8,14 @@ export class NotImplementedError extends Error {
 }
 export interface TestCase<A extends unknown[], R> {
   name: string;
+  rationale?: string;
   input: A;
   expected: R;
+  expectedAlternatives?: R[];
   expectedInput?: A;
+}
+export function expectedValues(c: TestCase<unknown[], unknown>): unknown[] {
+  return c.expectedInput ? [c.expectedInput] : [c.expected, ...(c.expectedAlternatives ?? [])];
 }
 export interface DsaSolution<A extends unknown[] = unknown[], R = unknown> {
   id: number;
@@ -20,8 +25,30 @@ export interface DsaSolution<A extends unknown[] = unknown[], R = unknown> {
   url: string;
   solve: (...args: A) => R;
   tests: { obvious: TestCase<A, R>[]; edgeCases: TestCase<A, R>[] };
+  argumentNames?: { [Index in keyof A]: string };
   normalize?: (value: R) => unknown;
 }
+
+const formatValue = (value: unknown) =>
+  inspect(value, { depth: null, maxArrayLength: null, breakLength: 80 })
+    .replaceAll("\n", "\n      ");
+
+const formatFailure = (message: string) =>
+  Bun.enableANSIColors ? `\x1b[31m${message}\x1b[0m` : message;
+
+function describeCase(s: DsaSolution, c: TestCase<unknown[], unknown>) {
+  const lines: string[] = [];
+  if (c.rationale) lines.push(`    Checks: ${c.rationale}`);
+  lines.push("    Input:");
+  for (const [index, value] of c.input.entries()) {
+    const name = s.argumentNames?.[index] ?? `Argument ${index + 1}`;
+    lines.push(`      ${name} = ${formatValue(value)}`);
+  }
+  const label = c.expectedInput ? "Expected input after call" : "Expected";
+  lines.push(`    ${label}: ${expectedValues(c).map(formatValue).join(" or ")}`);
+  return lines.join("\n");
+}
+
 class Registry {
   private readonly solutions = new Map<number, DsaSolution>();
   register<A extends unknown[], R>(s: DsaSolution<A, R>) {
@@ -53,35 +80,50 @@ class Registry {
         options.suite && options.suite !== "all"
           ? [options.suite]
           : ["obvious", "edge-cases"];
+      let caseNumber = 0;
       for (const suite of suites) {
         const cases = suite === "obvious" ? s.tests.obvious : s.tests.edgeCases;
+        console.log(`\n  ${suite === "obvious" ? "Core cases" : "Edge cases"}`);
         if (!cases.length) {
-          console.log(`  ○ ${suite}: test cases not reviewed yet`);
+          console.log("  ○ Test cases not reviewed yet");
           pending++;
           continue;
         }
-        for (const c of cases)
+        for (const c of cases) {
+          const heading = `Test case #${++caseNumber} — ${c.name}`;
           try {
             const input = structuredClone(c.input);
             const result = s.solve(...input);
             const actual = c.expectedInput ? input : result;
-            const expected = c.expectedInput ?? c.expected;
             const normalize = s.normalize ?? ((v: unknown) => v);
-            if (!isDeepStrictEqual(normalize(actual as never), normalize(expected as never))) {
+            const normalizedActual = normalize(actual);
+            if (
+              !expectedValues(c).some((expected) =>
+                isDeepStrictEqual(normalizedActual, normalize(expected)),
+              )
+            ) {
               failures++;
-              console.error(
-                `  ✗ ${suite}: ${c.name}\n    expected ${JSON.stringify(expected)}\n    received ${JSON.stringify(actual)}`,
+              console.log(
+                formatFailure(
+                  `  ✗ ${heading}\n${describeCase(s, c)}\n    Received: ${formatValue(actual)}\n`,
+                ),
               );
-            } else console.log(`  ✓ ${suite}: ${c.name}`);
+            } else console.log(`  ✓ ${heading}\n${describeCase(s, c)}\n`);
           } catch (error) {
             if (error instanceof NotImplementedError) {
-              console.log(`  ○ ${suite}: not implemented`);
+              console.log("  ○ Solution is pending");
               pending++;
+              caseNumber += cases.length - 1;
               break;
             }
             failures++;
-            console.error(`  ✗ ${suite}: ${c.name} threw`, error);
+            console.log(
+              formatFailure(
+                `  ✗ ${heading}\n${describeCase(s, c)}\n    Threw: ${formatValue(error)}\n`,
+              ),
+            );
           }
+        }
       }
     }
     console.log(

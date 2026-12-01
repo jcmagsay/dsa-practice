@@ -21,81 +21,47 @@ Return true if you can finish all courses. Otherwise, return false.
 - `0 <= prerequisites.length <= 5000`
 - Prerequisite pairs are unique.
 
-## Examples
+## Examples and test coverage
 
-### Obvious cases
+### Lite · core behavior
 
-**acyclic**
+- **acyclic**
+  - Input: `[2,[[1,0]]]`
+  - Expected: `true`
+- **cycle**
+  - Input: `[2,[[1,0],[0,1]]]`
+  - Expected: `false`
+- **dependency chain**
+  - Input: `[4,[[1,0],[2,1],[3,2]]]`
+  - Expected: `true`
+- **three-course cycle**
+  - Input: `[3,[[1,0],[2,1],[0,2]]]`
+  - Expected: `false`
+- **multiple acyclic components**
+  - Input: `[5,[[1,0],[3,2],[4,2]]]`
+  - Expected: `true`
 
-- Input arguments: `[2,[[1,0]]]`
-- Expected: `true`
+### Hard · edge and outlier behavior
 
-**Why this is correct:** Treat each pair `[course, prerequisite]` as a directed edge. A topological traversal of `[[1,0]]` can remove all `2` courses, so completion is `true`.
+- **no prerequisites**
+  - Input: `[3,[]]`
+  - Expected: `true`
+- **disconnected cycle**
+  - Input: `[4,[[1,0],[2,3],[3,2]]]`
+  - Expected: `false`
+- **diamond dependency**
+  - Input: `[4,[[1,0],[2,0],[3,1],[3,2]]]`
+  - Expected: `true`
+- **self dependency**
+  - Input: `[1,[[0,0]]]`
+  - Expected: `false`
+- **single course**
+  - Input: `[1,[]]`
+  - Expected: `true`
 
-**cycle**
+### Performance · O(V + E)
 
-- Input arguments: `[2,[[1,0],[0,1]]]`
-- Expected: `false`
-
-**Why this is correct:** Treat each pair `[course, prerequisite]` as a directed edge. A topological traversal of `[[1,0],[0,1]]` stops before removing every course because a directed cycle remains, so completion is `false`.
-
-**dependency chain**
-
-- Input arguments: `[4,[[1,0],[2,1],[3,2]]]`
-- Expected: `true`
-
-**Why this is correct:** Treat each pair `[course, prerequisite]` as a directed edge. A topological traversal of `[[1,0],[2,1],[3,2]]` can remove all `4` courses, so completion is `true`.
-
-**three-course cycle**
-
-- Input arguments: `[3,[[1,0],[2,1],[0,2]]]`
-- Expected: `false`
-
-**Why this is correct:** Treat each pair `[course, prerequisite]` as a directed edge. A topological traversal of `[[1,0],[2,1],[0,2]]` stops before removing every course because a directed cycle remains, so completion is `false`.
-
-**multiple acyclic components**
-
-- Input arguments: `[5,[[1,0],[3,2],[4,2]]]`
-- Expected: `true`
-
-**Why this is correct:** Treat each pair `[course, prerequisite]` as a directed edge. A topological traversal of `[[1,0],[3,2],[4,2]]` can remove all `5` courses, so completion is `true`.
-
-### Edge and outlier cases
-
-**no prerequisites**
-
-- Input arguments: `[3,[]]`
-- Expected: `true`
-
-**Why this is correct:** Treat each pair `[course, prerequisite]` as a directed edge. A topological traversal of `[]` can remove all `3` courses, so completion is `true`.
-
-**disconnected cycle**
-
-- Input arguments: `[4,[[1,0],[2,3],[3,2]]]`
-- Expected: `false`
-
-**Why this is correct:** Treat each pair `[course, prerequisite]` as a directed edge. A topological traversal of `[[1,0],[2,3],[3,2]]` stops before removing every course because a directed cycle remains, so completion is `false`.
-
-**diamond dependency**
-
-- Input arguments: `[4,[[1,0],[2,0],[3,1],[3,2]]]`
-- Expected: `true`
-
-**Why this is correct:** Treat each pair `[course, prerequisite]` as a directed edge. A topological traversal of `[[1,0],[2,0],[3,1],[3,2]]` can remove all `4` courses, so completion is `true`.
-
-**self dependency**
-
-- Input arguments: `[1,[[0,0]]]`
-- Expected: `false`
-
-**Why this is correct:** Treat each pair `[course, prerequisite]` as a directed edge. A topological traversal of `[[0,0]]` stops before removing every course because a directed cycle remains, so completion is `false`.
-
-**single course**
-
-- Input arguments: `[1,[]]`
-- Expected: `true`
-
-**Why this is correct:** Treat each pair `[course, prerequisite]` as a directed edge. A topological traversal of `[]` can remove all `1` courses, so completion is `true`.
+- traverses a maximum course chain (V = 2,000, E = 1,999)
 
 ## Practice
 

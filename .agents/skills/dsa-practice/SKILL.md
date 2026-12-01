@@ -39,11 +39,15 @@ readable `solve` function per problem.
      mutation, degenerate shapes, and adversarial arrangements.
    - Target 10–20 total deterministic cases. Do not pad counts with duplicates
      or cosmetic variations; every case name must state the behavior it probes.
-4. Independently derive expected values. A generator may scaffold the matrix,
+4. Independently derive expected values. Add a one-sentence `rationale` when the
+   case name alone does not explain the invariant, boundary, or likely bug. The
+   runner shows this detail only on failure. A generator may scaffold the matrix,
    but must not fabricate semantic inputs or expected outputs without a trusted
    oracle or a manual proof.
-5. Add verified constraints and a problem-specific example proof to the Markdown
-   generator, then regenerate the README.
+5. Keep the README scannable: prompt, constraints, categorized examples,
+   performance scale, and commands. Retain each example's input and expected
+   output as compact nested bullets, but do not render proof paragraphs.
+   Regenerate the README after case changes.
 6. Run the reference audit when upstream is available, plus `bun run typecheck`,
    `bun lite <id>`, `bun hard <id>`, and `bun full <id>` when performance is
    reviewed.

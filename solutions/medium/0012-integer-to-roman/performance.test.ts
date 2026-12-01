@@ -13,7 +13,8 @@ const spec: PerformanceSpec<A, R> = {
       timeoutMs: 500,
       iterations: 5_000,
       createInput: () => [3_999],
-      validate: (r) => r === "MMMCMXCIX",
+      validate: (r, [num]) =>
+        (num === 9 && r === "IX") || (num === 3_999 && r === "MMMCMXCIX"),
       benchmark: {
         baselineSize: "num = 9",
         createBaselineInput: () => [9],

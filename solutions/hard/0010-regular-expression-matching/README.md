@@ -21,81 +21,47 @@ The matching should cover the entire input string (not partial).
 - `1 <= p.length <= 30`
 - Pattern operators are limited to `.` and `*`.
 
-## Examples
+## Examples and test coverage
 
-### Obvious cases
+### Lite · core behavior
 
-**literal mismatch**
+- **literal mismatch**
+  - Input: `["aa","a"]`
+  - Expected: `false`
+- **star repeats**
+  - Input: `["aa","a*"]`
+  - Expected: `true`
+- **literal match**
+  - Input: `["abc","abc"]`
+  - Expected: `true`
+- **dot matches one character**
+  - Input: `["abc","a.c"]`
+  - Expected: `true`
+- **star skips preceding element**
+  - Input: `["b","a*b"]`
+  - Expected: `true`
 
-- Input arguments: `["aa","a"]`
-- Expected: `false`
+### Hard · edge and outlier behavior
 
-**Why this is correct:** Let `M(i,j)` mean the first `i` characters of `aa` match the first `j` characters of `a`. Using `.` as any one character and `x*` as zero or more `x` characters, the recurrence evaluates `M(2,1) = false`; matching is against the entire string, not a substring.
+- **dot star**
+  - Input: `["ab",".*"]`
+  - Expected: `true`
+- **combined groups**
+  - Input: `["aab","c*a*b"]`
+  - Expected: `true`
+- **must match whole string**
+  - Input: `["mississippi","mis*is*p*."]`
+  - Expected: `false`
+- **star matches zero**
+  - Input: `["","a*"]`
+  - Expected: `true`
+- **multiple stars choose different counts**
+  - Input: `["aaa","ab*a*c*a"]`
+  - Expected: `true`
 
-**star repeats**
+### Performance · O(|s| × |p|)
 
-- Input arguments: `["aa","a*"]`
-- Expected: `true`
-
-**Why this is correct:** Let `M(i,j)` mean the first `i` characters of `aa` match the first `j` characters of `a*`. Using `.` as any one character and `x*` as zero or more `x` characters, the recurrence evaluates `M(2,2) = true`; matching is against the entire string, not a substring.
-
-**literal match**
-
-- Input arguments: `["abc","abc"]`
-- Expected: `true`
-
-**Why this is correct:** Let `M(i,j)` mean the first `i` characters of `abc` match the first `j` characters of `abc`. Using `.` as any one character and `x*` as zero or more `x` characters, the recurrence evaluates `M(3,3) = true`; matching is against the entire string, not a substring.
-
-**dot matches one character**
-
-- Input arguments: `["abc","a.c"]`
-- Expected: `true`
-
-**Why this is correct:** Let `M(i,j)` mean the first `i` characters of `abc` match the first `j` characters of `a.c`. Using `.` as any one character and `x*` as zero or more `x` characters, the recurrence evaluates `M(3,3) = true`; matching is against the entire string, not a substring.
-
-**star skips preceding element**
-
-- Input arguments: `["b","a*b"]`
-- Expected: `true`
-
-**Why this is correct:** Let `M(i,j)` mean the first `i` characters of `b` match the first `j` characters of `a*b`. Using `.` as any one character and `x*` as zero or more `x` characters, the recurrence evaluates `M(1,3) = true`; matching is against the entire string, not a substring.
-
-### Edge and outlier cases
-
-**dot star**
-
-- Input arguments: `["ab",".*"]`
-- Expected: `true`
-
-**Why this is correct:** Let `M(i,j)` mean the first `i` characters of `ab` match the first `j` characters of `.*`. Using `.` as any one character and `x*` as zero or more `x` characters, the recurrence evaluates `M(2,2) = true`; matching is against the entire string, not a substring.
-
-**combined groups**
-
-- Input arguments: `["aab","c*a*b"]`
-- Expected: `true`
-
-**Why this is correct:** Let `M(i,j)` mean the first `i` characters of `aab` match the first `j` characters of `c*a*b`. Using `.` as any one character and `x*` as zero or more `x` characters, the recurrence evaluates `M(3,5) = true`; matching is against the entire string, not a substring.
-
-**must match whole string**
-
-- Input arguments: `["mississippi","mis*is*p*."]`
-- Expected: `false`
-
-**Why this is correct:** Let `M(i,j)` mean the first `i` characters of `mississippi` match the first `j` characters of `mis*is*p*.`. Using `.` as any one character and `x*` as zero or more `x` characters, the recurrence evaluates `M(11,10) = false`; matching is against the entire string, not a substring.
-
-**star matches zero**
-
-- Input arguments: `["","a*"]`
-- Expected: `true`
-
-**Why this is correct:** Let `M(i,j)` mean the first `i` characters of `` match the first `j` characters of `a*`. Using `.` as any one character and `x*` as zero or more `x` characters, the recurrence evaluates `M(0,2) = true`; matching is against the entire string, not a substring.
-
-**multiple stars choose different counts**
-
-- Input arguments: `["aaa","ab*a*c*a"]`
-- Expected: `true`
-
-**Why this is correct:** Let `M(i,j)` mean the first `i` characters of `aaa` match the first `j` characters of `ab*a*c*a`. Using `.` as any one character and `x*` as zero or more `x` characters, the recurrence evaluates `M(3,8) = true`; matching is against the entire string, not a substring.
+- avoids exponential star backtracking (|s| = 20, |p| = 60)
 
 ## Practice
 

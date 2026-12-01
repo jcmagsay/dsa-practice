@@ -18,81 +18,47 @@ The testcases will be generated such that the answer is unique.
 - `1 <= s.length, t.length <= 10^5`
 - `s` and `t` contain English letters.
 
-## Examples
+## Examples and test coverage
 
-### Obvious cases
+### Lite · core behavior
 
-**classic window**
+- **classic window**
+  - Input: `["ADOBECODEBANC","ABC"]`
+  - Expected: `"BANC"`
+- **minimum window occurs at end**
+  - Input: `["abdecfab","abc"]`
+  - Expected: `"cfab"`
+- **exact target permutation**
+  - Input: `["xyyzyzyx","xyz"]`
+  - Expected: `"zyx"`
+- **three-character interior window**
+  - Input: `["cabefgecdaecf","cae"]`
+  - Expected: `"aec"`
+- **two-character suffix**
+  - Input: `["bba","ab"]`
+  - Expected: `"ba"`
 
-- Input arguments: `["ADOBECODEBANC","ABC"]`
-- Expected: `"BANC"`
+### Hard · edge and outlier behavior
 
-**Why this is correct:** The window `BANC` contains every character of `ABC` with at least the required multiplicity. Checking every shorter substring of `ADOBECODEBANC` finds none satisfying those counts, so this is a minimum window.
+- **exact match**
+  - Input: `["a","a"]`
+  - Expected: `"a"`
+- **impossible**
+  - Input: `["a","aa"]`
+  - Expected: `""`
+- **respects duplicate need**
+  - Input: `["aaab","aab"]`
+  - Expected: `"aab"`
+- **case sensitive**
+  - Input: `["aA","A"]`
+  - Expected: `"A"`
+- **all target characters identical**
+  - Input: `["aaaaa","aaa"]`
+  - Expected: `"aaa"`
 
-**minimum window occurs at end**
+### Performance · O(|s| + |t|)
 
-- Input arguments: `["abdecfab","abc"]`
-- Expected: `"cfab"`
-
-**Why this is correct:** The window `cfab` contains every character of `abc` with at least the required multiplicity. Checking every shorter substring of `abdecfab` finds none satisfying those counts, so this is a minimum window.
-
-**exact target permutation**
-
-- Input arguments: `["xyyzyzyx","xyz"]`
-- Expected: `"zyx"`
-
-**Why this is correct:** The window `zyx` contains every character of `xyz` with at least the required multiplicity. Checking every shorter substring of `xyyzyzyx` finds none satisfying those counts, so this is a minimum window.
-
-**three-character interior window**
-
-- Input arguments: `["cabefgecdaecf","cae"]`
-- Expected: `"aec"`
-
-**Why this is correct:** The window `aec` contains every character of `cae` with at least the required multiplicity. Checking every shorter substring of `cabefgecdaecf` finds none satisfying those counts, so this is a minimum window.
-
-**two-character suffix**
-
-- Input arguments: `["bba","ab"]`
-- Expected: `"ba"`
-
-**Why this is correct:** The window `ba` contains every character of `ab` with at least the required multiplicity. Checking every shorter substring of `bba` finds none satisfying those counts, so this is a minimum window.
-
-### Edge and outlier cases
-
-**exact match**
-
-- Input arguments: `["a","a"]`
-- Expected: `"a"`
-
-**Why this is correct:** The window `a` contains every character of `a` with at least the required multiplicity. Checking every shorter substring of `a` finds none satisfying those counts, so this is a minimum window.
-
-**impossible**
-
-- Input arguments: `["a","aa"]`
-- Expected: `""`
-
-**Why this is correct:** No substring of `a` contains every character of `aa` with its required multiplicity, so the required no-window result is the empty string.
-
-**respects duplicate need**
-
-- Input arguments: `["aaab","aab"]`
-- Expected: `"aab"`
-
-**Why this is correct:** The window `aab` contains every character of `aab` with at least the required multiplicity. Checking every shorter substring of `aaab` finds none satisfying those counts, so this is a minimum window.
-
-**case sensitive**
-
-- Input arguments: `["aA","A"]`
-- Expected: `"A"`
-
-**Why this is correct:** The window `A` contains every character of `A` with at least the required multiplicity. Checking every shorter substring of `aA` finds none satisfying those counts, so this is a minimum window.
-
-**all target characters identical**
-
-- Input arguments: `["aaaaa","aaa"]`
-- Expected: `"aaa"`
-
-**Why this is correct:** The window `aaa` contains every character of `aaa` with at least the required multiplicity. Checking every shorter substring of `aaaaa` finds none satisfying those counts, so this is a minimum window.
+- finds a suffix window at maximum source length (|s| = 100,000)
 
 ## Practice
 

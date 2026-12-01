@@ -16,81 +16,47 @@ that cover all the intervals in the input.
 - `1 <= intervals.length <= 10^4`
 - `0 <= start <= end <= 10^4`
 
-## Examples
+## Examples and test coverage
 
-### Obvious cases
+### Lite · core behavior
 
-**overlap**
+- **overlap**
+  - Input: `[[[1,3],[2,6],[8,10],[15,18]]]`
+  - Expected: `[[1,6],[8,10],[15,18]]`
+- **leaves disjoint intervals unchanged**
+  - Input: `[[[1,2],[4,5],[7,8]]]`
+  - Expected: `[[1,2],[4,5],[7,8]]`
+- **merges a transitive overlap chain**
+  - Input: `[[[1,3],[2,5],[4,8]]]`
+  - Expected: `[[1,8]]`
+- **merges intervals with the same start**
+  - Input: `[[[2,4],[2,8],[2,3]]]`
+  - Expected: `[[2,8]]`
+- **produces multiple merged groups**
+  - Input: `[[[1,5],[2,3],[7,9],[8,12]]]`
+  - Expected: `[[1,5],[7,12]]`
 
-- Input arguments: `[[[1,3],[2,6],[8,10],[15,18]]]`
-- Expected: `[[1,6],[8,10],[15,18]]`
+### Hard · edge and outlier behavior
 
-**Why this is correct:** After sorting by start, merge the next interval whenever `next.start <= current.end`; otherwise begin a new interval. Applying that rule to `[[1,3],[2,6],[8,10],[15,18]]` produces `[[1,6],[8,10],[15,18]]`.
+- **touching endpoints**
+  - Input: `[[[1,4],[4,5]]]`
+  - Expected: `[[1,5]]`
+- **contained interval**
+  - Input: `[[[1,10],[2,3]]]`
+  - Expected: `[[1,10]]`
+- **unsorted input**
+  - Input: `[[[8,10],[1,4],[2,3]]]`
+  - Expected: `[[1,4],[8,10]]`
+- **single interval**
+  - Input: `[[[3,7]]]`
+  - Expected: `[[3,7]]`
+- **zero-length interval touches another**
+  - Input: `[[[1,1],[1,2]]]`
+  - Expected: `[[1,2]]`
 
-**leaves disjoint intervals unchanged**
+### Performance · O(n log n)
 
-- Input arguments: `[[[1,2],[4,5],[7,8]]]`
-- Expected: `[[1,2],[4,5],[7,8]]`
-
-**Why this is correct:** After sorting by start, merge the next interval whenever `next.start <= current.end`; otherwise begin a new interval. Applying that rule to `[[1,2],[4,5],[7,8]]` produces `[[1,2],[4,5],[7,8]]`.
-
-**merges a transitive overlap chain**
-
-- Input arguments: `[[[1,3],[2,5],[4,8]]]`
-- Expected: `[[1,8]]`
-
-**Why this is correct:** After sorting by start, merge the next interval whenever `next.start <= current.end`; otherwise begin a new interval. Applying that rule to `[[1,3],[2,5],[4,8]]` produces `[[1,8]]`.
-
-**merges intervals with the same start**
-
-- Input arguments: `[[[2,4],[2,8],[2,3]]]`
-- Expected: `[[2,8]]`
-
-**Why this is correct:** After sorting by start, merge the next interval whenever `next.start <= current.end`; otherwise begin a new interval. Applying that rule to `[[2,4],[2,8],[2,3]]` produces `[[2,8]]`.
-
-**produces multiple merged groups**
-
-- Input arguments: `[[[1,5],[2,3],[7,9],[8,12]]]`
-- Expected: `[[1,5],[7,12]]`
-
-**Why this is correct:** After sorting by start, merge the next interval whenever `next.start <= current.end`; otherwise begin a new interval. Applying that rule to `[[1,5],[2,3],[7,9],[8,12]]` produces `[[1,5],[7,12]]`.
-
-### Edge and outlier cases
-
-**touching endpoints**
-
-- Input arguments: `[[[1,4],[4,5]]]`
-- Expected: `[[1,5]]`
-
-**Why this is correct:** After sorting by start, merge the next interval whenever `next.start <= current.end`; otherwise begin a new interval. Applying that rule to `[[1,4],[4,5]]` produces `[[1,5]]`.
-
-**contained interval**
-
-- Input arguments: `[[[1,10],[2,3]]]`
-- Expected: `[[1,10]]`
-
-**Why this is correct:** After sorting by start, merge the next interval whenever `next.start <= current.end`; otherwise begin a new interval. Applying that rule to `[[1,10],[2,3]]` produces `[[1,10]]`.
-
-**unsorted input**
-
-- Input arguments: `[[[8,10],[1,4],[2,3]]]`
-- Expected: `[[1,4],[8,10]]`
-
-**Why this is correct:** After sorting by start, merge the next interval whenever `next.start <= current.end`; otherwise begin a new interval. Applying that rule to `[[8,10],[1,4],[2,3]]` produces `[[1,4],[8,10]]`.
-
-**single interval**
-
-- Input arguments: `[[[3,7]]]`
-- Expected: `[[3,7]]`
-
-**Why this is correct:** After sorting by start, merge the next interval whenever `next.start <= current.end`; otherwise begin a new interval. Applying that rule to `[[3,7]]` produces `[[3,7]]`.
-
-**zero-length interval touches another**
-
-- Input arguments: `[[[1,1],[1,2]]]`
-- Expected: `[[1,2]]`
-
-**Why this is correct:** After sorting by start, merge the next interval whenever `next.start <= current.end`; otherwise begin a new interval. Applying that rule to `[[1,1],[1,2]]` produces `[[1,2]]`.
+- sorts and merges maximum interval count (n = 10,000)
 
 ## Practice
 

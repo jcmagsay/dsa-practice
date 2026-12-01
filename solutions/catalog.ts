@@ -20511,8 +20511,8 @@ export const catalog: CatalogItem[] = [
     slug: "find-the-peaks",
     title: "Find the Peaks",
     difficulty: "easy",
-    file: "no-tests/easy/2951-find-the-peaks/solution.ts",
-    reviewedTests: false,
+    file: "solutions/easy/2951-find-the-peaks/solution.ts",
+    reviewedTests: true,
   },
   {
     id: 2952,
@@ -22305,5 +22305,21 @@ export const catalog: CatalogItem[] = [
     difficulty: "medium",
     file: "no-tests/medium/3623-count-number-of-trapezoids-i/solution.ts",
     reviewedTests: false,
+  },
+  {
+    id: 9001,
+    slug: "meeting-booking",
+    title: "Meeting Booking",
+    difficulty: "easy",
+    file: "solutions/easy/9001-meeting-booking/solution.ts",
+    reviewedTests: true,
+  },
+  {
+    id: 9002,
+    slug: "find-sum",
+    title: "Find Sum",
+    difficulty: "easy",
+    file: "solutions/easy/9002-find-sum/solution.ts",
+    reviewedTests: true,
   },
 ];

@@ -39,81 +39,47 @@ Given an integer, convert it to a roman numeral.
 
 - `1 <= num <= 3999`
 
-## Examples
+## Examples and test coverage
 
-### Obvious cases
+### Lite · core behavior
 
-**additive**
+- **additive**
+  - Input: `[58]`
+  - Expected: `"LVIII"`
+- **mixed notation**
+  - Input: `[1994]`
+  - Expected: `"MCMXCIV"`
+- **small additive number**
+  - Input: `[3]`
+  - Expected: `"III"`
+- **ones-place subtraction**
+  - Input: `[9]`
+  - Expected: `"IX"`
+- **current year style composition**
+  - Input: `[2024]`
+  - Expected: `"MMXXIV"`
 
-- Input arguments: `[58]`
-- Expected: `"LVIII"`
+### Hard · edge and outlier behavior
 
-**Why this is correct:** Applying subtractive Roman notation produces `LVIII`. Its signed terms are `50 + 5 + 1 + 1 + 1`, and their sum is `58 = 58`.
+- **minimum**
+  - Input: `[1]`
+  - Expected: `"I"`
+- **all subtractive pairs**
+  - Input: `[944]`
+  - Expected: `"CMXLIV"`
+- **maximum**
+  - Input: `[3999]`
+  - Expected: `"MMMCMXCIX"`
+- **smallest subtractive form**
+  - Input: `[4]`
+  - Expected: `"IV"`
+- **tens-place subtractive form**
+  - Input: `[40]`
+  - Expected: `"XL"`
 
-**mixed notation**
+### Performance · O(1) for bounded input
 
-- Input arguments: `[1994]`
-- Expected: `"MCMXCIV"`
-
-**Why this is correct:** Applying subtractive Roman notation produces `MCMXCIV`. Its signed terms are `1000 + -100 + 1000 + -10 + 100 + -1 + 5`, and their sum is `1994 = 1994`.
-
-**small additive number**
-
-- Input arguments: `[3]`
-- Expected: `"III"`
-
-**Why this is correct:** Applying subtractive Roman notation produces `III`. Its signed terms are `1 + 1 + 1`, and their sum is `3 = 3`.
-
-**ones-place subtraction**
-
-- Input arguments: `[9]`
-- Expected: `"IX"`
-
-**Why this is correct:** Applying subtractive Roman notation produces `IX`. Its signed terms are `-1 + 10`, and their sum is `9 = 9`.
-
-**current year style composition**
-
-- Input arguments: `[2024]`
-- Expected: `"MMXXIV"`
-
-**Why this is correct:** Applying subtractive Roman notation produces `MMXXIV`. Its signed terms are `1000 + 1000 + 10 + 10 + -1 + 5`, and their sum is `2024 = 2024`.
-
-### Edge and outlier cases
-
-**minimum**
-
-- Input arguments: `[1]`
-- Expected: `"I"`
-
-**Why this is correct:** Applying subtractive Roman notation produces `I`. Its signed terms are `1`, and their sum is `1 = 1`.
-
-**all subtractive pairs**
-
-- Input arguments: `[944]`
-- Expected: `"CMXLIV"`
-
-**Why this is correct:** Applying subtractive Roman notation produces `CMXLIV`. Its signed terms are `-100 + 1000 + -10 + 50 + -1 + 5`, and their sum is `944 = 944`.
-
-**maximum**
-
-- Input arguments: `[3999]`
-- Expected: `"MMMCMXCIX"`
-
-**Why this is correct:** Applying subtractive Roman notation produces `MMMCMXCIX`. Its signed terms are `1000 + 1000 + 1000 + -100 + 1000 + -10 + 100 + -1 + 10`, and their sum is `3999 = 3999`.
-
-**smallest subtractive form**
-
-- Input arguments: `[4]`
-- Expected: `"IV"`
-
-**Why this is correct:** Applying subtractive Roman notation produces `IV`. Its signed terms are `-1 + 5`, and their sum is `4 = 4`.
-
-**tens-place subtractive form**
-
-- Input arguments: `[40]`
-- Expected: `"XL"`
-
-**Why this is correct:** Applying subtractive Roman notation produces `XL`. Its signed terms are `-10 + 50`, and their sum is `40 = 40`.
+- converts the maximum value repeatedly (num = 3,999)
 
 ## Practice
 

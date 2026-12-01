@@ -18,81 +18,47 @@ or vertically. You may assume all four edges of the grid are all surrounded by w
 - `1 <= rows, columns <= 300`
 - Each cell is either `"0"` or `"1"`.
 
-## Examples
+## Examples and test coverage
 
-### Obvious cases
+### Lite · core behavior
 
-**connected land**
+- **connected land**
+  - Input: `[[["1","1","0"],["1","0","0"],["0","0","1"]]]`
+  - Expected: `2`
+- **all land is one island**
+  - Input: `[[["1","1"],["1","1"]]]`
+  - Expected: `1`
+- **alternating land in one row**
+  - Input: `[[["1","0","1","0","1"]]]`
+  - Expected: `3`
+- **bent path remains connected**
+  - Input: `[[["1","0","0"],["1","1","0"],["0","1","1"]]]`
+  - Expected: `1`
+- **counts separated clusters**
+  - Input: `[[["1","1","0","0"],["0","0","1","0"],["1","0","1","1"]]]`
+  - Expected: `3`
 
-- Input arguments: `[[["1","1","0"],["1","0","0"],["0","0","1"]]]`
-- Expected: `2`
+### Hard · edge and outlier behavior
 
-**Why this is correct:** Using horizontal/vertical adjacency only, flood-filling each previously unseen land cell in `[["1","1","0"],["1","0","0"],["0","0","1"]]` starts exactly `2` connected component(s). Diagonal contact does not join components.
+- **all water**
+  - Input: `[[["0","0"],["0","0"]]]`
+  - Expected: `0`
+- **diagonal is separate**
+  - Input: `[[["1","0"],["0","1"]]]`
+  - Expected: `2`
+- **one cell**
+  - Input: `[[["1"]]]`
+  - Expected: `1`
+- **single water cell**
+  - Input: `[[["0"]]]`
+  - Expected: `0`
+- **checkerboard uses no diagonal connections**
+  - Input: `[[["1","0","1"],["0","1","0"],["1","0","1"]]]`
+  - Expected: `5`
 
-**all land is one island**
+### Performance · O(rows × columns)
 
-- Input arguments: `[[["1","1"],["1","1"]]]`
-- Expected: `1`
-
-**Why this is correct:** Using horizontal/vertical adjacency only, flood-filling each previously unseen land cell in `[["1","1"],["1","1"]]` starts exactly `1` connected component(s). Diagonal contact does not join components.
-
-**alternating land in one row**
-
-- Input arguments: `[[["1","0","1","0","1"]]]`
-- Expected: `3`
-
-**Why this is correct:** Using horizontal/vertical adjacency only, flood-filling each previously unseen land cell in `[["1","0","1","0","1"]]` starts exactly `3` connected component(s). Diagonal contact does not join components.
-
-**bent path remains connected**
-
-- Input arguments: `[[["1","0","0"],["1","1","0"],["0","1","1"]]]`
-- Expected: `1`
-
-**Why this is correct:** Using horizontal/vertical adjacency only, flood-filling each previously unseen land cell in `[["1","0","0"],["1","1","0"],["0","1","1"]]` starts exactly `1` connected component(s). Diagonal contact does not join components.
-
-**counts separated clusters**
-
-- Input arguments: `[[["1","1","0","0"],["0","0","1","0"],["1","0","1","1"]]]`
-- Expected: `3`
-
-**Why this is correct:** Using horizontal/vertical adjacency only, flood-filling each previously unseen land cell in `[["1","1","0","0"],["0","0","1","0"],["1","0","1","1"]]` starts exactly `3` connected component(s). Diagonal contact does not join components.
-
-### Edge and outlier cases
-
-**all water**
-
-- Input arguments: `[[["0","0"],["0","0"]]]`
-- Expected: `0`
-
-**Why this is correct:** Using horizontal/vertical adjacency only, flood-filling each previously unseen land cell in `[["0","0"],["0","0"]]` starts exactly `0` connected component(s). Diagonal contact does not join components.
-
-**diagonal is separate**
-
-- Input arguments: `[[["1","0"],["0","1"]]]`
-- Expected: `2`
-
-**Why this is correct:** Using horizontal/vertical adjacency only, flood-filling each previously unseen land cell in `[["1","0"],["0","1"]]` starts exactly `2` connected component(s). Diagonal contact does not join components.
-
-**one cell**
-
-- Input arguments: `[[["1"]]]`
-- Expected: `1`
-
-**Why this is correct:** Using horizontal/vertical adjacency only, flood-filling each previously unseen land cell in `[["1"]]` starts exactly `1` connected component(s). Diagonal contact does not join components.
-
-**single water cell**
-
-- Input arguments: `[[["0"]]]`
-- Expected: `0`
-
-**Why this is correct:** Using horizontal/vertical adjacency only, flood-filling each previously unseen land cell in `[["0"]]` starts exactly `0` connected component(s). Diagonal contact does not join components.
-
-**checkerboard uses no diagonal connections**
-
-- Input arguments: `[[["1","0","1"],["0","1","0"],["1","0","1"]]]`
-- Expected: `5`
-
-**Why this is correct:** Using horizontal/vertical adjacency only, flood-filling each previously unseen land cell in `[["1","0","1"],["0","1","0"],["1","0","1"]]` starts exactly `5` connected component(s). Diagonal contact does not join components.
+- flood-fills the maximum all-land grid (300 × 300)
 
 ## Practice
 

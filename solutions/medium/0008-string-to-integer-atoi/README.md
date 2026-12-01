@@ -33,81 +33,47 @@ The algorithm for myAtoi(string s) is as follows:
 - `0 <= s.length <= 200`
 - Clamp results to the signed 32-bit integer range.
 
-## Examples
+## Examples and test coverage
 
-### Obvious cases
+### Lite · core behavior
 
-**plain integer**
+- **plain integer**
+  - Input: `["42"]`
+  - Expected: `42`
+- **leading whitespace and sign**
+  - Input: `["   -42"]`
+  - Expected: `-42`
+- **explicit positive sign**
+  - Input: `["+17"]`
+  - Expected: `17`
+- **leading zeroes**
+  - Input: `["00000123"]`
+  - Expected: `123`
+- **stops before decimal fraction**
+  - Input: `["3.14159"]`
+  - Expected: `3`
 
-- Input arguments: `["42"]`
-- Expected: `42`
+### Hard · edge and outlier behavior
 
-**Why this is correct:** After discarding leading whitespace, parsing the optional sign and consecutive leading digits from `42` yields `42` after applying the signed 32-bit clamp `[-2147483648, 2147483647]`. Parsing stops at the first non-digit.
+- **stops at text**
+  - Input: `["4193 with words"]`
+  - Expected: `4193`
+- **invalid prefix**
+  - Input: `["words and 987"]`
+  - Expected: `0`
+- **clamps underflow**
+  - Input: `["-91283472332"]`
+  - Expected: `-2147483648`
+- **only sign**
+  - Input: `["+"]`
+  - Expected: `0`
+- **clamps overflow**
+  - Input: `["21474836460"]`
+  - Expected: `2147483647`
 
-**leading whitespace and sign**
+### Performance · O(n)
 
-- Input arguments: `["   -42"]`
-- Expected: `-42`
-
-**Why this is correct:** After discarding leading whitespace, parsing the optional sign and consecutive leading digits from `   -42` yields `-42` after applying the signed 32-bit clamp `[-2147483648, 2147483647]`. Parsing stops at the first non-digit.
-
-**explicit positive sign**
-
-- Input arguments: `["+17"]`
-- Expected: `17`
-
-**Why this is correct:** After discarding leading whitespace, parsing the optional sign and consecutive leading digits from `+17` yields `17` after applying the signed 32-bit clamp `[-2147483648, 2147483647]`. Parsing stops at the first non-digit.
-
-**leading zeroes**
-
-- Input arguments: `["00000123"]`
-- Expected: `123`
-
-**Why this is correct:** After discarding leading whitespace, parsing the optional sign and consecutive leading digits from `00000123` yields `123` after applying the signed 32-bit clamp `[-2147483648, 2147483647]`. Parsing stops at the first non-digit.
-
-**stops before decimal fraction**
-
-- Input arguments: `["3.14159"]`
-- Expected: `3`
-
-**Why this is correct:** After discarding leading whitespace, parsing the optional sign and consecutive leading digits from `3.14159` yields `3` after applying the signed 32-bit clamp `[-2147483648, 2147483647]`. Parsing stops at the first non-digit.
-
-### Edge and outlier cases
-
-**stops at text**
-
-- Input arguments: `["4193 with words"]`
-- Expected: `4193`
-
-**Why this is correct:** After discarding leading whitespace, parsing the optional sign and consecutive leading digits from `4193 with words` yields `4193` after applying the signed 32-bit clamp `[-2147483648, 2147483647]`. Parsing stops at the first non-digit.
-
-**invalid prefix**
-
-- Input arguments: `["words and 987"]`
-- Expected: `0`
-
-**Why this is correct:** After discarding leading whitespace, parsing the optional sign and consecutive leading digits from `words and 987` yields `0` after applying the signed 32-bit clamp `[-2147483648, 2147483647]`. Parsing stops at the first non-digit.
-
-**clamps underflow**
-
-- Input arguments: `["-91283472332"]`
-- Expected: `-2147483648`
-
-**Why this is correct:** After discarding leading whitespace, parsing the optional sign and consecutive leading digits from `-91283472332` yields `-2147483648` after applying the signed 32-bit clamp `[-2147483648, 2147483647]`. Parsing stops at the first non-digit.
-
-**only sign**
-
-- Input arguments: `["+"]`
-- Expected: `0`
-
-**Why this is correct:** After discarding leading whitespace, parsing the optional sign and consecutive leading digits from `+` yields `0` after applying the signed 32-bit clamp `[-2147483648, 2147483647]`. Parsing stops at the first non-digit.
-
-**clamps overflow**
-
-- Input arguments: `["21474836460"]`
-- Expected: `2147483647`
-
-**Why this is correct:** After discarding leading whitespace, parsing the optional sign and consecutive leading digits from `21474836460` yields `2147483647` after applying the signed 32-bit clamp `[-2147483648, 2147483647]`. Parsing stops at the first non-digit.
+- parses maximum-length overflowing prefix (n = 200)
 
 ## Practice
 

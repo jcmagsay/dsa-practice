@@ -15,7 +15,7 @@ solutions/easy/0001-two-sum/
 ```
 
 All incomplete exercises live under `no-tests/` using the same directory
-structure. After types, constraints, both suites, and README proofs are reviewed,
+structure. After types, constraints, both suites, and the README coverage summary are reviewed,
 `bun promote <id-or-slug>` moves the problem into `solutions/` and updates the
 catalog.
 

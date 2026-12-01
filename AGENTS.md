@@ -25,8 +25,8 @@ reads a prompt, edits one `solve` function, and runs one problem.
 - Never label generated or unreviewed assertions as verified.
 - Treat location as status: reviewed problems belong in `solutions/`; incomplete
   problems belong in `no-tests/`. Promote with `bun promote`, never a manual move.
-- Every reviewed README example must explain why its particular input produces
-  its expected output; do not settle for a paraphrase of the assertion.
+- Keep reviewed READMEs scannable: categorize cases and retain compact input and
+  expected-output bullets. Keep detailed rationales in executable test files.
 - Keep input constraints accurate. Mark unknown constraints as unverified rather
   than guessing.
 - Preserve the upstream prompt and MIT attribution when regenerating content.

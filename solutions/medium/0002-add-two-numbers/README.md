@@ -20,81 +20,47 @@ You may assume the two numbers do not contain any leading zero, except the numbe
 - `0 <= Node.val <= 9`
 - Numbers have no leading zero except zero itself.
 
-## Examples
+## Examples and test coverage
 
-### Obvious cases
+### Lite · core behavior
 
-**adds equal-length lists**
+- **adds equal-length lists**
+  - Input: `[{"val":2,"next":{"val":4,"next":{"val":3,"next":null}}},{"val":5,"next":{"val":6,"next":{"val":4,"next":null}}}]`
+  - Expected: `{"val":7,"next":{"val":0,"next":{"val":8,"next":null}}}`
+- **adds two short lists without carry**
+  - Input: `[{"val":1,"next":{"val":2,"next":null}},{"val":3,"next":{"val":4,"next":null}}]`
+  - Expected: `{"val":4,"next":{"val":6,"next":null}}`
+- **adds zero to a digit**
+  - Input: `[{"val":0,"next":null},{"val":7,"next":null}]`
+  - Expected: `{"val":7,"next":null}`
+- **creates a new digit from carry**
+  - Input: `[{"val":5,"next":{"val":5,"next":null}},{"val":5,"next":{"val":5,"next":null}}]`
+  - Expected: `{"val":0,"next":{"val":1,"next":{"val":1,"next":null}}}`
+- **preserves a number when adding zero**
+  - Input: `[{"val":1,"next":{"val":8,"next":null}},{"val":0,"next":null}]`
+  - Expected: `{"val":1,"next":{"val":8,"next":null}}`
 
-- Input arguments: `[{"val":2,"next":{"val":4,"next":{"val":3,"next":null}}},{"val":5,"next":{"val":6,"next":{"val":4,"next":null}}}]`
-- Expected: `{"val":7,"next":{"val":0,"next":{"val":8,"next":null}}}`
+### Hard · edge and outlier behavior
 
-**Why this is correct:** The lists store digits in reverse order: `[2,4,3] -> 342` and `[5,6,4] -> 465`. Their sum is `342 + 465 = 807`, whose reversed digits are `[7,0,8]`.
+- **carries through digits**
+  - Input: `[{"val":9,"next":{"val":9,"next":{"val":9,"next":{"val":9,"next":{"val":9,"next":{"val":9,"next":{"val":9,"next":null}}}}}}},{"val":9,"next":{"val":9,"next":{"val":9,"next":{"val":9,"next":null}}}}]`
+  - Expected: `{"val":8,"next":{"val":9,"next":{"val":9,"next":{"val":9,"next":{"val":0,"next":{"val":0,"next":{"val":0,"next":{"val":1,"next":null}}}}}}}}`
+- **zero plus zero**
+  - Input: `[{"val":0,"next":null},{"val":0,"next":null}]`
+  - Expected: `{"val":0,"next":null}`
+- **different lengths**
+  - Input: `[{"val":2,"next":{"val":4,"next":null}},{"val":5,"next":null}]`
+  - Expected: `{"val":7,"next":{"val":4,"next":null}}`
+- **single digits produce final carry**
+  - Input: `[{"val":9,"next":null},{"val":1,"next":null}]`
+  - Expected: `{"val":0,"next":{"val":1,"next":null}}`
+- **carry propagates through longer second list**
+  - Input: `[{"val":1,"next":null},{"val":9,"next":{"val":9,"next":{"val":9,"next":null}}}]`
+  - Expected: `{"val":0,"next":{"val":0,"next":{"val":0,"next":{"val":1,"next":null}}}}`
 
-**adds two short lists without carry**
+### Performance · O(max(m,n))
 
-- Input arguments: `[{"val":1,"next":{"val":2,"next":null}},{"val":3,"next":{"val":4,"next":null}}]`
-- Expected: `{"val":4,"next":{"val":6,"next":null}}`
-
-**Why this is correct:** The lists store digits in reverse order: `[1,2] -> 21` and `[3,4] -> 43`. Their sum is `21 + 43 = 64`, whose reversed digits are `[4,6]`.
-
-**adds zero to a digit**
-
-- Input arguments: `[{"val":0,"next":null},{"val":7,"next":null}]`
-- Expected: `{"val":7,"next":null}`
-
-**Why this is correct:** The lists store digits in reverse order: `[0] -> 0` and `[7] -> 7`. Their sum is `0 + 7 = 7`, whose reversed digits are `[7]`.
-
-**creates a new digit from carry**
-
-- Input arguments: `[{"val":5,"next":{"val":5,"next":null}},{"val":5,"next":{"val":5,"next":null}}]`
-- Expected: `{"val":0,"next":{"val":1,"next":{"val":1,"next":null}}}`
-
-**Why this is correct:** The lists store digits in reverse order: `[5,5] -> 55` and `[5,5] -> 55`. Their sum is `55 + 55 = 110`, whose reversed digits are `[0,1,1]`.
-
-**preserves a number when adding zero**
-
-- Input arguments: `[{"val":1,"next":{"val":8,"next":null}},{"val":0,"next":null}]`
-- Expected: `{"val":1,"next":{"val":8,"next":null}}`
-
-**Why this is correct:** The lists store digits in reverse order: `[1,8] -> 81` and `[0] -> 0`. Their sum is `81 + 0 = 81`, whose reversed digits are `[1,8]`.
-
-### Edge and outlier cases
-
-**carries through digits**
-
-- Input arguments: `[{"val":9,"next":{"val":9,"next":{"val":9,"next":{"val":9,"next":{"val":9,"next":{"val":9,"next":{"val":9,"next":null}}}}}}},{"val":9,"next":{"val":9,"next":{"val":9,"next":{"val":9,"next":null}}}}]`
-- Expected: `{"val":8,"next":{"val":9,"next":{"val":9,"next":{"val":9,"next":{"val":0,"next":{"val":0,"next":{"val":0,"next":{"val":1,"next":null}}}}}}}}`
-
-**Why this is correct:** The lists store digits in reverse order: `[9,9,9,9,9,9,9] -> 9999999` and `[9,9,9,9] -> 9999`. Their sum is `9999999 + 9999 = 10009998`, whose reversed digits are `[8,9,9,9,0,0,0,1]`.
-
-**zero plus zero**
-
-- Input arguments: `[{"val":0,"next":null},{"val":0,"next":null}]`
-- Expected: `{"val":0,"next":null}`
-
-**Why this is correct:** The lists store digits in reverse order: `[0] -> 0` and `[0] -> 0`. Their sum is `0 + 0 = 0`, whose reversed digits are `[0]`.
-
-**different lengths**
-
-- Input arguments: `[{"val":2,"next":{"val":4,"next":null}},{"val":5,"next":null}]`
-- Expected: `{"val":7,"next":{"val":4,"next":null}}`
-
-**Why this is correct:** The lists store digits in reverse order: `[2,4] -> 42` and `[5] -> 5`. Their sum is `42 + 5 = 47`, whose reversed digits are `[7,4]`.
-
-**single digits produce final carry**
-
-- Input arguments: `[{"val":9,"next":null},{"val":1,"next":null}]`
-- Expected: `{"val":0,"next":{"val":1,"next":null}}`
-
-**Why this is correct:** The lists store digits in reverse order: `[9] -> 9` and `[1] -> 1`. Their sum is `9 + 1 = 10`, whose reversed digits are `[0,1]`.
-
-**carry propagates through longer second list**
-
-- Input arguments: `[{"val":1,"next":null},{"val":9,"next":{"val":9,"next":{"val":9,"next":null}}}]`
-- Expected: `{"val":0,"next":{"val":0,"next":{"val":0,"next":{"val":1,"next":null}}}}`
-
-**Why this is correct:** The lists store digits in reverse order: `[1] -> 1` and `[9,9,9] -> 999`. Their sum is `1 + 999 = 1000`, whose reversed digits are `[0,0,0,1]`.
+- propagates carry through maximum list length (100 nodes)
 
 ## Practice
 

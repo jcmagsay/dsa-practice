@@ -32,11 +32,38 @@
  * Given a roman numeral, convert it to an integer.
  */
 
-import { NotImplementedError as TODO } from "../../../DsaSolution.ts";
 // ---------- Types ----------
 export type A = [string];
 export type R = number; // ========== START: YOUR SOLUTION ==========
 // Replace this function body. Do not edit below the END marker.
 export const solve = (s: string): number => {
-  throw new TODO();
+  const values: Readonly<Record<string, number>> = {
+    I: 1,
+    V: 5,
+    X: 10,
+    L: 50,
+    C: 100,
+    D: 500,
+    M: 1000,
+    IV: 4,
+    IX: 9,
+    XL: 40,
+    XC: 90,
+    CD: 400,
+    CM: 900,
+  };
+  let total = 0;
+
+  for (let index = 0; index < s.length;) {
+    const pairValue = values[s.slice(index, index + 2)];
+    if (index + 1 < s.length && pairValue !== undefined) {
+      total += pairValue;
+      index += 2;
+    } else {
+      total += values[s.charAt(index)]!;
+      index += 1;
+    }
+  }
+
+  return total;
 }; // ========== END: YOUR SOLUTION ==========
